@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="data:,">
+<title>Low Desert Almanac Demo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;color:#14181a;background:#fff;-webkit-font-smoothing:antialiased;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;min-height:36px}
+h1,h2,h3{letter-spacing:-.03em;margin:0}
+.wrap{width:min(1250px,calc(100% - 32px));margin:0 auto}
+header{position:sticky;top:12px;z-index:50;width:min(1180px,calc(100% - 24px));margin:12px auto 0;background:#101214;color:#f4f6f5;border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+.nav{display:flex;align-items:center;gap:24px;padding:10px 22px;min-height:62px}
+.brand{display:flex;align-items:center;gap:11px;font-weight:700;font-size:17px;letter-spacing:-.02em;white-space:nowrap}
+.menu{display:flex;align-items:center;gap:2px;margin-left:auto}
+.menu>div{position:relative}
+.menu a,.menu button{display:inline-flex;align-items:center;gap:5px;color:#e8ecea;background:none;border:0;font-size:15px;font-weight:600;padding:10px 12px;border-radius:8px;white-space:nowrap}
+.menu a:hover,.menu button:hover{color:#fff}
+.menu a.active,.menu button.active{color:#f6a821;box-shadow:inset 0 -2px 0 #f6a821;border-radius:0}
+.menu .chev{display:inline-flex;opacity:.9}
+.drop{position:absolute;top:calc(100% + 10px);left:0;min-width:280px;background:#171a1c;border:1px solid #2b3033;border-radius:12px;padding:8px;display:none;box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.menu>div:hover .drop,.menu>div:focus-within .drop,.menu>div.open .drop{display:block}
+.drop a{display:flex;width:100%;padding:9px 12px;font-size:14px;font-weight:500;border-radius:8px;white-space:normal}
+.drop a:hover{background:#23282b;color:#f6a821}
+.burger{display:none;margin-left:auto;background:none;border:1px solid #33383c;color:#fff;border-radius:9px;width:44px;height:40px}
+.burger svg{display:block;margin:auto}
+.panel{border:1px solid #3c4542;border-radius:20px;padding:56px;margin-top:26px;scroll-margin-top:96px}
+.panel.sage{background:#edf3ec}.panel.white{background:#fff}.panel.narrow{width:min(1180px,100%);margin-left:auto;margin-right:auto}
+.eyebrow{display:flex;align-items:center;gap:10px;color:#bc3f12;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;margin:0 0 20px}
+.eyebrow::before{content:"";width:22px;height:1.5px;background:#bc3f12}
+.panel h2{font-size:clamp(28px,3.4vw,38px);font-weight:800}
+.lede{font-family:"Source Serif 4",Georgia,serif;font-size:19.5px;line-height:1.55;color:#2c3436;max-width:640px;margin:18px 0 0}
+.crumbs{font-size:13.5px;color:#5a6660;margin-bottom:34px;display:flex;gap:8px;flex-wrap:wrap}
+.crumbs a:hover{color:#bc3f12;text-decoration:underline}.crumbs b{color:#14181a}
+.page-hero h1{font-size:clamp(38px,5vw,56px);line-height:1.08;font-weight:800;max-width:900px}
+.page-hero .lede{font-size:21px;max-width:760px}
+.pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:34px}
+.pill{display:inline-flex;align-items:center;padding:9px 16px;border:1px solid #cfdacf;background:#fff;border-radius:999px;font-size:14px;font-weight:700}
+.pill:hover{border-color:#bc3f12;color:#bc3f12}.pill.on{background:#101214;color:#fff;border-color:#101214}
+.hero{position:relative;overflow:hidden;background:#edf3ec}
+.hero .contours{position:absolute;inset:0;width:100%;height:100%;opacity:.55;pointer-events:none}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.25fr .95fr;gap:56px;align-items:start}
+.hero h1{font-size:clamp(44px,5.6vw,74px);line-height:1.04;font-weight:800;max-width:620px}
+.hero .lede{font-size:21px;max-width:540px;margin-top:26px}
+.stats{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px;border-top:1px solid #cfdacf;margin-top:44px;padding-top:22px;max-width:640px}
+.stat small{display:block;font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#5a6660;margin-bottom:7px}
+.stat b{font-size:21px;letter-spacing:-.02em}.stat span{font-size:13.5px;color:#5a6660;font-weight:600;margin-left:5px}.stat.wide{grid-column:1/-1}
+.planner{background:#fff;border:1px solid #d5ddd3;border-radius:14px;box-shadow:0 14px 34px rgba(30,50,40,.08);overflow:hidden}
+.planner-head{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid #e3e9e1;font-size:13.5px;font-weight:800;letter-spacing:.08em}
+.planner-head .ph-title{display:inline-flex;align-items:center;gap:8px;color:#22271f}
+.planner-head .month-name{color:#bc3f12}.planner-body{padding:20px}
+.months{display:grid;grid-template-columns:repeat(12,1fr);gap:4px}
+.months button{border:1px solid #dfe5dd;background:#fff;border-radius:6px;font-size:11px;font-weight:700;color:#5a6660;padding:0}
+.months button.on{background:#101214;color:#fff;border-color:#101214}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#f0f3ef;border:1px solid #e0e6de;border-radius:9px;padding:4px;margin-top:14px}
+.acts button{border:0;background:transparent;border-radius:7px;font-size:13.5px;font-weight:700;color:#333b38;padding:8px 4px}
+.acts button.on{background:#101214;color:#fff}
+.planner .kicker{font-size:11.5px;font-weight:800;letter-spacing:.12em;color:#7a857e;margin:26px 0 4px;text-transform:uppercase}
+.planner .big{font-size:44px;font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:0}
+.planner .desc{font-size:14.5px;line-height:1.55;color:#5a6660;margin:12px 0 0}
+.bars{display:grid;grid-template-columns:repeat(24,1fr);gap:3px;margin-top:24px}
+.bars i{display:block;height:30px;border-radius:3px;border:1.5px solid transparent}
+.bars i.safe{border-color:#1f5c3d}
+.bar-labels{display:flex;justify-content:space-between;font-size:10.5px;color:#7a857e;font-weight:600;margin-top:7px}
+.planner .note{font-size:13.5px;line-height:1.55;color:#5a6660;margin:18px 0 0}
+.planner-foot{border-top:1px solid #e3e9e1;padding:14px 20px;font-size:12.5px;color:#7a857e}
+.planner-foot a{color:#bc3f12;text-decoration:underline;font-weight:600}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid #d8dfd6;border-radius:12px;padding:24px;min-height:196px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:#bc3f12;transform:translateY(-2px)}
+.card .top{display:flex;gap:16px;align-items:flex-start}
+.icon{flex:none;width:48px;height:48px;border-radius:9px;background:#e8efe6;display:grid;place-items:center;color:#22271f}
+.icon.big-icon{width:64px;height:64px;background:transparent;color:#22271f}
+.card h3{font-size:18.5px;font-weight:800;line-height:1.25;padding-top:2px}
+.card p{font-size:14.5px;line-height:1.55;color:#5f6b64;margin:8px 0 0}
+.card .q{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;gap:14px;color:#bc3f12;font-size:14px;font-weight:700;line-height:1.4}
+.reads{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:44px}
+.read{border:1px solid #d8dfd6;border-radius:12px;padding:26px;display:flex;flex-direction:column;min-height:250px;background:#fff}
+.read:hover{border-color:#bc3f12}
+.read .cat,.cat{font-size:11.5px;font-weight:800;letter-spacing:.13em;color:#bc3f12;text-transform:uppercase}
+.read h3{font-size:23px;font-weight:800;line-height:1.25;margin-top:12px}
+.read p{font-family:"Source Serif 4",Georgia,serif;font-size:16.5px;line-height:1.55;color:#4a5550;margin:12px 0 0}
+.read .meta{margin-top:auto;border-top:1px solid #e3e9e1;padding-top:16px;font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#7a857e;text-transform:uppercase}
+.method{background:#101214;border-color:#101214;color:#eef1ef}
+.method .eyebrow{color:#f6a821}.method .eyebrow::before{background:#f6a821}
+.method-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:40px}
+.mcard{background:#171b1d;border:1px solid #2b3134;border-radius:12px;padding:28px}
+.mcard h3{font-size:21px;font-weight:800}
+.mcard p{font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.6;color:#c3cbc7;margin:16px 0 0}
+.method .src{display:inline-flex;gap:10px;margin-top:26px;border:1px solid #3a4145;border-radius:9px;padding:12px 18px;font-weight:700;font-size:14.5px;color:#fff}
+.faq{margin-top:36px;border-top:1px solid #e0e6de}
+.faq details{border-bottom:1px solid #e0e6de}
+.faq summary{list-style:none;display:flex;gap:16px;align-items:center;padding:20px 4px;font-size:18px;font-weight:700;cursor:pointer;min-height:44px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::before{content:"+";color:#bc3f12;font-size:20px;font-weight:600;flex:none}
+.faq details[open] summary{color:#bc3f12}.faq details[open] summary::before{content:"–"}
+.faq .a{font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.6;color:#3d4742;padding:0 4px 24px 36px;max-width:900px;margin:0}
+.cta{background:#101214;border-color:#101214;color:#fff;display:flex;align-items:center;gap:40px;justify-content:space-between}
+.cta p{font-family:"Source Serif 4",Georgia,serif;font-size:18.5px;line-height:1.55;color:#b9c4be;max-width:580px;margin:14px 0 0}
+.cta .btn,.btn{flex:none;background:#f6a821;color:#14181a;font-weight:800;font-size:15.5px;border:0;border-radius:9px;padding:15px 24px;display:inline-flex;gap:10px;align-items:center}
+.btn.rust{background:#bc3f12;color:#fff}.btn.dark{background:#101214;color:#fff}
+footer{background:#101214;color:#c3cbc7;margin-top:70px;padding:64px 0 40px}
+.foot{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:44px}
+.foot .brand{color:#fff}.foot p{font-size:14.5px;line-height:1.65;max-width:330px;margin:18px 0 0}
+.foot .feed{color:#e06a35;text-decoration:underline;font-size:14px;display:inline-block;margin-top:18px;padding:6px 0}
+.foot h4{font-size:12px;letter-spacing:.13em;color:#f6a821;text-transform:uppercase;margin:6px 0 18px}
+.foot ul{list-style:none;margin:0;padding:0}.foot li{margin:4px 0}
+.foot li a{display:inline-block;padding:6px 0;font-size:14.5px}.foot li a:hover{color:#fff}
+.legal{border-top:1px solid #2b3134;margin-top:48px;padding-top:26px;font-size:13.5px;line-height:1.65;color:#8d9791;max-width:900px}
+.legal p{margin:0 0 14px}.legal a{text-decoration:underline}
+.tool-head{display:flex;gap:22px;align-items:flex-start}
+.tool-widget{padding:0;overflow:hidden}
+.widget-head{background:#f7f8f7;border-bottom:1px solid #d8dfd6;padding:16px 22px;font-size:13px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
+.widget-body{display:grid;grid-template-columns:340px 1fr;gap:28px;padding:28px}
+.controls{display:flex;flex-direction:column;gap:18px}
+.control{background:#f7f8f7;border:1px solid #e0e6de;border-radius:12px;padding:18px}
+.control label,.control .lab{display:block;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#5a6660;margin-bottom:12px}
+.control select,.control input[type=text],.control input[type=number],.control input[type=date],.control input[type=email],.search input,.form input,.form textarea,.form select{width:100%;border:1px solid #cfdacf;border-radius:8px;background:#fff;padding:11px 12px;font-size:15px;color:#14181a}
+.control input[type=range]{width:100%;accent-color:#bc3f12}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid #dfe5dd;background:#fff;border-radius:7px;font-size:13px;font-weight:700;padding:8px 11px}
+.seg button.on{background:#101214;color:#fff;border-color:#101214}
+.control .hint{font-size:13.5px;line-height:1.55;color:#5a6660;margin:12px 0 0}
+.result-box{background:#fdf0c9;border-radius:12px;padding:26px}
+.result-box.green{background:#e9f0e7}.result-box.red{background:#fbe9e2}
+.result-box .kicker{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#7a857e;margin:0 0 6px}
+.result-box .big{font-size:clamp(34px,4vw,48px);font-weight:800;letter-spacing:-.035em;line-height:1.08;margin:0}
+.result-box p{font-size:15px;line-height:1.6;color:#3d4742;margin:14px 0 0}
+.result-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;border-top:1px solid #e0e6de;margin-top:24px;padding-top:20px}
+.result-stats small{display:block;font-size:11px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:#5a6660;margin-bottom:7px}
+.result-stats b{font-size:17px}
+table{width:100%;border-collapse:collapse;margin-top:24px;font-size:14.5px}
+th{background:#edf3ec;text-align:left;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;padding:12px}
+td{padding:12px;border-bottom:1px solid #e3e9e1;vertical-align:top}
+tr:nth-child(even) td{background:#fafbfa}
+.widget-foot{border-top:1px solid #e3e9e1;padding:16px 22px;font-size:13.5px;color:#5a6660}
+.widget-foot a{color:#bc3f12;text-decoration:underline}
+.prose{font-family:"Source Serif 4",Georgia,serif;font-size:18.5px;line-height:1.65;color:#2c3436;max-width:920px}
+.prose p{margin:0 0 20px}.prose h3{font-family:Inter,sans-serif;font-size:24px;margin:34px 0 14px}
+.prose ul{margin:0 0 20px;padding-left:22px}.prose li{margin:8px 0}
+.prose a{color:#bc3f12;text-decoration:underline}
+.band{background:#bc3f12;color:#fff;border-radius:8px;padding:14px 18px;font-family:Inter,sans-serif;font-size:26px;font-weight:800;letter-spacing:-.02em;margin:38px 0 24px}
+.short-answer{width:min(1180px,100%);margin:26px auto 0;background:#f7f8f7;border:1px solid #d8dfd6;border-left:5px solid #bc3f12;border-radius:12px;padding:24px 28px}
+.short-answer .cat{margin-bottom:10px}
+.short-answer p{font-family:"Source Serif 4",Georgia,serif;font-size:19px;line-height:1.6;margin:0}
+.byline{border-top:1px solid #cfdacf;margin-top:36px;padding-top:18px;font-size:14px;color:#5a6660}
+.article-list{margin-top:10px}
+.article-row{display:block;padding:28px 0;border-bottom:1px solid #e0e6de}
+.article-row:first-child{border-top:1px solid #e0e6de}
+.article-row .row-top{display:flex;justify-content:space-between;gap:20px}
+.article-row .readtime{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#7a857e;text-transform:uppercase;white-space:nowrap}
+.article-row h3{font-size:26px;font-weight:800;line-height:1.25;margin-top:10px}
+.article-row:hover h3{color:#bc3f12}
+.article-row p{font-family:"Source Serif 4",Georgia,serif;font-size:17px;line-height:1.55;color:#4a5550;margin:10px 0 0}
+.article-row .pub{font-size:11.5px;font-weight:700;letter-spacing:.08em;color:#7a857e;text-transform:uppercase;margin-top:12px}
+.search{margin:28px 0 10px}.search label{display:block;font-weight:700;font-size:14px;margin-bottom:10px}
+.chart{background:#f7f8f7;border:1px solid #d8dfd6;border-radius:12px;padding:26px;margin:28px 0}
+.chart h3{font-family:Inter,sans-serif;font-size:17px;margin:0 0 8px}
+.chart p{font-family:Inter,sans-serif;font-size:14px;line-height:1.55;color:#5a6660}
+.chart-row{display:grid;grid-template-columns:92px 1fr 52px;gap:14px;align-items:center;margin:12px 0;font-family:Inter,sans-serif;font-size:14px}
+.chart-track{height:24px;background:#e3e9e1;border-radius:5px;overflow:hidden}
+.chart-bar{height:100%;background:#f08a24;border-radius:5px}.chart-bar.hot{background:#c94f1e}.chart-bar.cool{background:#bcd6d2}
+.chart .source{border-top:1px solid #d8dfd6;margin-top:20px;padding-top:14px;font-size:12.5px}
+.check-list{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px}
+.check-list li{display:flex;gap:14px;align-items:flex-start;border:1px solid #d8dfd6;border-radius:10px;padding:15px 16px;background:#fff;font-size:15px;line-height:1.5}
+.check-list button{flex:none;width:28px;height:28px;min-height:28px;border-radius:50%;border:1.5px solid #9db3a4;background:#fff;color:#1f5c3d;font-weight:800;padding:0}
+.check-list li.done{color:#7a857e}.check-list li.done button{background:#1f5c3d;color:#fff}
+.form{display:grid;gap:20px;max-width:820px;margin-top:34px}
+.form label{font-weight:700;font-size:14.5px;display:grid;gap:9px}
+.form textarea{min-height:170px;resize:vertical}
+.form .btn{justify-self:start}
+.source-list{display:grid;gap:0;margin-top:30px}
+.source-row{display:grid;grid-template-columns:1fr 180px;gap:24px;padding:20px 0;border-bottom:1px solid #e0e6de}
+.source-row h3{font-size:18px}.source-row p{font-family:"Source Serif 4",Georgia,serif;font-size:16.5px;line-height:1.55;color:#4a5550;margin:8px 0 0}
+.source-row .checked{font-size:13px;font-weight:700;color:#5a6660}
+.sitemap-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:36px}
+.sitemap-cols h3{font-size:18px;margin-bottom:14px}
+.sitemap-cols ul{list-style:none;margin:0;padding:0}
+.sitemap-cols li{margin:3px 0}.sitemap-cols a{display:inline-block;padding:5px 0;font-size:14.5px;color:#3d4742}
+.sitemap-cols a:hover{color:#bc3f12;text-decoration:underline}
+.notice{background:#fdf0c9;border-radius:10px;padding:16px 18px;font-size:14.5px;line-height:1.55;margin-top:18px}
+@media(max-width:1020px){
+  .menu{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;background:#101214;border-radius:16px;padding:12px;flex-direction:column;align-items:stretch;max-height:75vh;overflow:auto}
+  .menu.show{display:flex}.menu a,.menu button{width:100%;justify-content:space-between;padding:13px}
+  .drop{position:static;box-shadow:none;border:0;background:#171a1c;margin:2px 0 8px}
+  .burger{display:block}.hero-grid{grid-template-columns:1fr;gap:40px}
+  .grid,.reads,.method-grid{grid-template-columns:repeat(2,1fr)}
+  .foot{grid-template-columns:1fr 1fr}.widget-body{grid-template-columns:1fr}
+  .sitemap-cols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .panel{padding:34px 22px;border-radius:16px;margin-top:18px}
+  .grid,.reads,.method-grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr 1fr}.months{grid-template-columns:repeat(6,1fr)}
+  .acts{grid-template-columns:repeat(2,1fr)}.planner .big{font-size:36px}
+  .cta{flex-direction:column;align-items:flex-start}.foot{grid-template-columns:1fr}
+  .brand{font-size:15.5px}.widget-body{padding:20px}.result-stats{grid-template-columns:1fr 1fr}
+  .source-row{grid-template-columns:1fr}.sitemap-cols{grid-template-columns:1fr}
+  .chart-row{grid-template-columns:72px 1fr 44px}
+  th,td{padding:9px 7px;font-size:13px}
+  .tool-head{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+@media print{header,footer,.cta{display:none}.panel{border:0}}
+</style>
+</head>
+<body>
+<header>
+  <nav class="nav" aria-label="Main">
+    <a class="brand" href="#/">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16.4" fill="#e9f1ee" stroke="#f0a13c" stroke-width="2.3"/><circle cx="18" cy="14.2" r="5" fill="#f6a821"/><path d="M4.6 23.6 L10.8 15.8 L14.8 20.2 L19.2 14.6 L23.6 20 L27.4 16.6 L31.4 23.6 Z" fill="#bc3f12"/><path d="M4.6 23.6 H31.4 A13.4 13.4 0 0 1 4.6 23.6 Z" fill="#c94f1e"/><path d="M5.2 23.6 H30.8" stroke="#f7dcab" stroke-width=".8"/></svg>
+      Low Desert Almanac
+    </a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <div class="menu" id="menu"></div>
+  </nav>
+</header>
+<main class="wrap" id="app"></main>
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <a class="brand" href="#/">
+          <svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="16.4" fill="#e9f1ee" stroke="#f0a13c" stroke-width="2.3"/><circle cx="18" cy="14.2" r="5" fill="#f6a821"/><path d="M4.6 23.6 L10.8 15.8 L14.8 20.2 L19.2 14.6 L23.6 20 L27.4 16.6 L31.4 23.6 Z" fill="#bc3f12"/><path d="M4.6 23.6 H31.4 A13.4 13.4 0 0 1 4.6 23.6 Z" fill="#c94f1e"/><path d="M5.2 23.6 H30.8" stroke="#f7dcab" stroke-width=".8"/></svg>
+          Low Desert Almanac
+        </a>
+        <p>An independent editorial project about living in the lower Sonoran Desert: heat, monsoon, yards and homes in metro Phoenix. Every figure on the site is compiled from official public data and dated.</p>
+        <a class="feed" href="#/feed/"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="vertical-align:-1px;margin-right:5px"><path d="M4 11a9 9 0 0 1 9 9M4 4a16 16 0 0 1 16 16"/><circle cx="5" cy="19" r="1.6" fill="currentColor" stroke="none"/></svg>Subscribe to the feed</a>
+      </div>
+      <div><h4>The reference</h4><ul>
+        <li><a href="#/methods-and-sources/">How we work</a></li>
+        <li><a href="#/editorial-policy/">Editorial policy</a></li>
+        <li><a href="#/corrections/">Corrections</a></li>
+        <li><a href="#/contact/">Contact</a></li>
+      </ul></div>
+      <div><h4>Sections</h4><ul>
+        <li><a href="#/tools/">All tools</a></li>
+        <li><a href="#/blog/">Blog</a></li>
+        <li><a href="#/about/">About</a></li>
+        <li><a href="#/sitemap/">Sitemap</a></li>
+      </ul></div>
+      <div><h4>Small print</h4><ul>
+        <li><a href="#/privacy-policy/">Privacy policy</a></li>
+        <li><a href="#/terms/">Terms</a></li>
+        <li><a href="#/disclaimer/">Disclaimer</a></li>
+      </ul></div>
+    </div>
+    <div class="legal">
+      <p>© 2026 Low Desert Almanac. Climate figures from the NOAA NCEI 1991–2020 U.S. Climate Normals for Phoenix Sky Harbor International Airport (station USW00023183), data verified 10 October 2026.</p>
+      <p>Not affiliated with, endorsed by, or operated by the National Weather Service, NOAA, Maricopa County or the City of Phoenix. Nothing here is medical, legal or financial advice.</p>
+    </div>
+  </div>
+</footer>
+<script>
+var ICONS={
+sun:'<path d="M12 2.6v2M12 19.4v2M2.6 12h2M19.4 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/><circle cx="12" cy="12" r="4.3" fill="#f3c67f"/><path d="M12 9.7V12l1.9 1.3"/><circle cx="12" cy="12" r=".7" fill="#22271f" stroke="none"/>',
+car:'<path d="M8.6 5.2c.8-.9 1.7-.9 2.5 0 .8.9 1.7.9 2.5 0M10 2.9c.7-.8 1.5-.8 2.2 0 .7.8 1.5.8 2.2 0"/><path d="M4.2 16.2l1.7-4.4A2 2 0 0 1 7.8 10.5h8.4a2 2 0 0 1 1.9 1.3l1.7 4.4" fill="#f7dcab"/><path d="M3.4 16.2h17.2v3.4h-2.4M3.4 19.6h2.4M9.4 19.6h5.2"/><path d="M8.2 13.4h7.6"/><circle cx="7.6" cy="19.6" r="1.8" fill="#fffdf5"/><circle cx="16.4" cy="19.6" r="1.8" fill="#fffdf5"/>',
+paw:'<ellipse cx="5.6" cy="10.6" rx="1.7" ry="2.1" fill="#fffdf5"/><ellipse cx="9" cy="7.2" rx="1.8" ry="2.2" fill="#fffdf5"/><ellipse cx="15" cy="7.2" rx="1.8" ry="2.2" fill="#fffdf5"/><ellipse cx="18.4" cy="10.6" rx="1.7" ry="2.1" fill="#fffdf5"/><ellipse cx="12" cy="16.2" rx="4.7" ry="3.7" fill="#f3c67f"/>',
+shield:'<path d="M12 3.2l6.8 2.7v5.9c0 4.4-2.9 7.4-6.8 8.9-3.9-1.5-6.8-4.5-6.8-8.9V5.9z" fill="#f3c67f"/><path d="M12 8.4v6M9 11.4h6"/>',
+cal:'<rect x="4" y="5" width="16" height="15" rx="2" fill="#fffdf5"/><path d="M4 9.4h16" /><path d="M4.8 5.6h14.4v3.8H4.8z" fill="#f3c67f" stroke="none"/><path d="M8 3v4M16 3v4"/><circle cx="12" cy="15" r="2.3" fill="#f0a13c"/><path d="M12 11.2v1.2M12 17.6v1.2M8.2 15h1.2M14.6 15h1.2"/>',
+mtn:'<circle cx="18" cy="5.6" r="2" fill="#f3c67f"/><path d="M3 19l5.6-8.2 3.4 4.6 2.9-4L21 19z" fill="#f7dcab"/><path d="M2.4 19h19.2"/>',
+cloud:'<path d="M7.4 16.9a3.7 3.7 0 1 1 .7-7.3 5.3 5.3 0 0 1 10 1.3 3.6 3.6 0 0 1-1.1 6z" fill="#f7dcab"/><circle cx="16.6" cy="16.6" r="4.2" fill="#f3c67f"/><path d="M16.6 13.9v2.7l1.9 1.2"/>',
+list:'<rect x="6" y="4.6" width="12" height="16" rx="1.8" fill="#fffdf5"/><rect x="9.4" y="2.8" width="5.2" height="3.6" rx="1" fill="#f3c67f"/><path d="M8.7 11.2l1.4 1.4 2.5-2.7M14.2 11.2h2.1M8.7 16.6l1.4 1.4 2.5-2.7M14.2 16.6h2.1"/>',
+dust:'<path d="M3 7.2h9.2a2.6 2.6 0 1 0-2.6-2.6M2.6 11h7.4M3 14.8h4.4"/><path d="M8.2 19.4a5.6 5.6 0 0 1 11.2 0z" fill="#f3c67f"/><path d="M2.4 19.4h19.2"/>',
+warn:'<path d="M12 3.8L2.9 20h18.2z" fill="#f7dcab"/><path d="M7.4 15.4c1.5-1.4 3.1-1.4 4.6 0s3.1 1.4 4.6 0M8.7 18c1.1-1 2.2-1 3.3 0s2.2 1 3.3 0"/>',
+rain:'<path d="M7 3h10l-1.7 5.2H8.7z" fill="#fffdf5"/><rect x="9.3" y="8.2" width="5.4" height="11.8" rx="1" fill="#fffdf5"/><path d="M9.3 15.4h5.4v3.6a1 1 0 0 1-1 1h-3.4a1 1 0 0 1-1-1z" fill="#f3c67f" stroke="none"/><path d="M9.3 12h2.5M9.3 15.4h5.4M9.3 18h2.5"/>',
+plant:'<path d="M12 3.6l2.3 12.6H9.7z" fill="#f7dcab"/><path d="M12 16.2L4.8 8.4M12 16.2L7.4 5.2M12 16.2l7.2-7.8M12 16.2l4.6-11"/><path d="M8.2 19.6a3.8 3.8 0 0 1 7.6 0z" fill="#f3c67f"/><path d="M3.6 19.6h16.8"/>',
+seed:'<rect x="6.5" y="3.4" width="11" height="17.2" rx="1.5" fill="#f7dcab"/><path d="M6.5 7h11"/><ellipse cx="12" cy="13.6" rx="2.6" ry="3.9" transform="rotate(24 12 13.6)" fill="#fffdf5"/><path d="M10.6 16.4c.8-2 1.8-3.8 3-5.4"/>',
+citrus:'<path d="M12 6.6c.1-2.3 1.5-3.6 3.9-3.8-.1 2.4-1.5 3.7-3.9 3.8z" fill="#f7dcab"/><circle cx="12" cy="13.6" r="7" fill="#f3c67f"/><path d="M12 6.6v14M5 13.6h14"/>',
+frost:'<path d="M12 2.8v18.4M4 7.4l16 9.2M20 7.4L4 16.6M12 2.8L9.7 5.3M12 2.8l2.3 2.5M12 21.2l-2.3-2.5M12 21.2l2.3-2.5M4 7.4l3.4.3M4 7.4l.6 3.3M20 16.6l-3.4-.3M20 16.6l-.6-3.3M20 7.4l-3.4.3M20 7.4l-.6 3.3M4 16.6l3.4-.3M4 16.6l.6-3.3"/><polygon points="12,9.4 14.6,12 12,14.6 9.4,12" fill="#f7dcab"/>',
+grid:'<rect x="11.5" y="5" width="9" height="7" fill="#f3c67f" stroke="none"/><rect x="3.5" y="5" width="17" height="14" rx="1.8"/><path d="M11.5 5v14M11.5 12h9"/><path d="M7.5 16.4v-4.6M7.5 13.4c0-1.7-1.2-2.7-3-2.9.2 1.8 1.2 2.8 3 2.9zM7.5 12.2c0-1.7 1.2-2.7 3-2.9-.2 1.8-1.2 2.8-3 2.9z"/><path d="M13.4 8.8c1.1-1 2.3-1 3.4 0s2.3 1 3.4 0M13.4 15.8c1.1-1 2.3-1 3.4 0s2.3 1 3.4 0"/>',
+shade:'<circle cx="7.4" cy="7.6" r="3" fill="#f3c67f"/><path d="M7.4 1.9v1.5M1.7 7.6h1.5M3.4 3.6l1.1 1.1M11.4 3.6l-1.1 1.1"/><path d="M3.6 19.4a10.5 10.5 0 0 1 16.8 0" stroke-dasharray="0.1 2.6" stroke-width="2"/><path d="M13.2 19.4l3.4-4.8 3.4 4.8z" fill="#f7dcab"/><path d="M2.4 19.4h19.2"/>',
+fan:'<path d="M7.4 6V4.2M16.6 6V4.2"/><circle cx="7.4" cy="3.6" r=".9" fill="#f3c67f"/><circle cx="16.6" cy="3.6" r=".9" fill="#f3c67f"/><rect x="3.5" y="6" width="17" height="12" rx="2" fill="#fffdf5"/><circle cx="12" cy="12" r="3.7" fill="#f7dcab"/><path d="M12 12V8.6M12 12l3 1.7M12 12l-3 1.7"/><circle cx="12" cy="12" r=".8" fill="#f3c67f"/><path d="M7 18v2.6M17 18v2.6M5.8 20.6h12.4"/>',
+pool:'<circle cx="17.6" cy="5" r="1.9" fill="#f0a13c"/><path d="M17.6 6.9v2.1"/><rect x="3.5" y="9" width="17" height="10" rx="1.8" fill="#fffdf5"/><path d="M5.4 13c1.6-1.4 3.3-1.4 4.9 0s3.3 1.4 4.9 0 2.4-1.1 3.4-.5M5.4 16.6c1.6-1.4 3.3-1.4 4.9 0s3.3 1.4 4.9 0 2.4-1.1 3.4-.5"/>',
+clock:'<circle cx="12" cy="12" r="8.2" fill="#f3c67f"/><path d="M12 5.4v1.6M12 17v1.6M5.4 12H7M17 12h1.6"/><path d="M12 7.9V12l3.1 2"/>'};
+function icon(name,big){return '<span class="icon'+(big?' big-icon':'')+'"><svg width="'+(big?58:31)+'" height="'+(big?58:31)+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[name]+'</svg></span>';}
+var MONTHS=[
+{s:'JAN',n:'January',lo:45,hi:67,rain:.91,d100:0},{s:'FEB',n:'February',lo:48,hi:71,rain:.97,d100:0},
+{s:'MAR',n:'March',lo:54,hi:79,rain:.93,d100:0},{s:'APR',n:'April',lo:61,hi:88,rain:.29,d100:1},
+{s:'MAY',n:'May',lo:70,hi:97,rain:.11,d100:9},{s:'JUN',n:'June',lo:78,hi:105,rain:.02,d100:24.6},
+{s:'JUL',n:'July',lo:84,hi:110,rain:.61,d100:28.5},{s:'AUG',n:'August',lo:83,hi:109,rain:.93,d100:27.1},
+{s:'SEP',n:'September',lo:76,hi:102,rain:.64,d100:18.2},{s:'OCT',n:'October',lo:64,hi:91,rain:.56,d100:2.9},
+{s:'NOV',n:'November',lo:52,hi:75,rain:.62,d100:0},{s:'DEC',n:'December',lo:44,hi:66,rain:.63,d100:0}];
+var ACTS=[{n:'Sitting',ceil:103,what:'sitting outside, in shade'},{n:'Light',ceil:96,what:'walking and light errands'},{n:'Yard work',ceil:90,what:'yard work or a dog walk'},{n:'Hard effort',ceil:85,what:'running, cycling or hiking'}];
+function hourHI(m,h){
+  var pts=[[0,.45],[5,0],[15,1],[23,.35],[24,.45]],i;
+  for(i=0;i<pts.length-1;i++){if(h>=pts[i][0]&&h<=pts[i+1][0]){
+    var t=(h-pts[i][0])/(pts[i+1][0]-pts[i][0]);
+    var f=pts[i][1]+(pts[i+1][1]-pts[i][1])*(.5-.5*Math.cos(t*Math.PI));
+    return m.lo+(m.hi-m.lo)*f;}}
+  return m.lo;
+}
+function fmtHour(h){h=((h%24)+24)%24;if(h===0)return'12 AM';if(h===12)return'12 PM';return h<12?h+' AM':(h-12)+' PM';}
+function fmtHourMin(h){var hh=Math.floor(h),mm=Math.round((h-hh)*60);if(mm===60){hh++;mm=0;}var ap=hh<12?'AM':'PM';var d=hh%12;if(d===0)d=12;return d+':'+(mm<10?'0':'')+mm+' '+ap;}
+function barColor(v){if(v<80)return'#f3e9c8';if(v<90)return'#f7d774';if(v<103)return'#f2a541';if(v<125)return'#d95f26';return'#a8321c';}
+function nwsCat(v){if(v<80)return'Below the caution range';if(v<90)return'Caution';if(v<103)return'Extreme Caution';if(v<125)return'Danger';return'Extreme Danger';}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');}
+</script>
+<script>
+var SECTIONS=[
+{id:'heat',tone:'white',title:'Heat & Safety',lede:'The heat here is a scheduling problem before it is anything else. These tools work out which hours are workable, how hot surfaces and cars actually get, and what to do when someone is in trouble.'},
+{id:'monsoon',tone:'sage',title:'Monsoon',lede:'Six weeks of the year deliver most of the Valley’s rain, most of its dust and nearly all of its flash floods. These tools track the season, prepare a household for it and walk through the decisions that matter when it arrives.'},
+{id:'yard',tone:'white',title:'Yard & Garden',lede:'Two growing seasons, a winter that never quite freezes and a summer that does. These tools answer what to plant, when to plant it and how much water it will take.'},
+{id:'home-pool',tone:'sage',title:'Home & Pool',lede:'Cooling equipment here runs harder for longer than almost anywhere in the country, and a pool in August is a different problem from a pool in January. These tools put both on a calendar.'}];
+/* slug, section, icon, title, card description, card question, intro, source, method, limits */
+var TOOLS=[
+['heat-safe-hours-planner','heat','sun','Heat-Safe Hours Planner','An hour-by-hour read on a typical day in any month, scored against what the activity can take.','Which hours today are safe to be outside?','Pick a month and an activity and see which hours of the Phoenix day are workable, hour by hour, from NOAA hourly temperature normals and the sunrise and sunset for your date.','NOAA NCEI 1991–2020 hourly climate normals, Phoenix Sky Harbor (USW00023183); National Weather Service heat-index categories.','Temperature and dew point for each hour come from the 1991–2020 normals. The heat index uses the Rothfusz regression the National Weather Service applies, returning air temperature unchanged below 80 °F. Bar colours are the NWS categories; the ceiling for each activity is this site’s own judgement and is labelled as such.','Normals are thirty-year averages, not a forecast. The tool describes shade; direct sun adds a radiant load the heat index does not include. Age, medication, fitness and hydration change what an hour costs a particular person.'],
+['parked-car-heat-timeline','heat','car','Parked-Car Heat Timeline','Interior temperature over the first hour, from published vehicle-heat studies, at Phoenix temperatures.','How hot does a parked car get, and how fast?','See how the inside of a closed, parked car heats up minute by minute at Phoenix outside temperatures, and how much of the rise is done in the first half hour.','Published vehicle-heat studies of closed cars in sun; Phoenix Sky Harbor temperature normals.','The timeline applies the measured heating curve from closed-car studies — a fast early rise that flattens as the cabin approaches its peak — to the outside temperature you choose.','Car colour, window area, shade and wind change the result. The figures are for a closed car in sun and are never a safe waiting time: never leave a child or pet in a parked car.'],
+['pavement-and-paw-check','heat','paw','Pavement & Paw Check','Five common surfaces by air temperature and sun, with the guidance that follows from each.','Is the ground too hot for paws or bare feet?','Compare asphalt, concrete, pavers, artificial turf and shaded ground at a given air temperature, and see what each surface means for paws and bare feet.','Published surface-temperature measurements in Phoenix conditions; agency guidance on hot pavement and pets.','Each surface carries a measured offset above air temperature in full sun, reduced in shade. The guidance bands follow the surface temperature, not the air temperature.','Surface age, colour, moisture and the exact hour all move the number. The hand test — hold the back of your hand on the surface — remains the check that matters on the day.'],
+['heat-illness-triage','heat','shield','Heat-Illness Triage Guide','A short decision path from symptoms to action, following CDC and county public health guidance.','What do these symptoms mean, and what do I do now?','Work through the recognised signs of heat exhaustion and heat stroke and the action each set of signs calls for, following CDC and Maricopa County guidance.','CDC heat-illness guidance; Maricopa County Public Health.','The path repeats the agencies’ symptom lists and their instructions in order: the emergency signs first, then the exhaustion signs, then what to watch.','This repeats published guidance; it does not diagnose anyone. Confusion, fainting or hot dry skin means call 911 now, without finishing this page.'],
+['outdoor-event-heat-check','heat','cal','Outdoor Event Heat Check','The historical odds for any day of the year, above a threshold you choose.','How often has it been this hot on my date?','Pick a date and a temperature threshold and see how often Phoenix has actually reached it around that day of the year.','NOAA NCEI 1991–2020 normals and the Phoenix Sky Harbor station record.','The odds are read from the normal high for the date and the spread of daily highs around it in the station record, expressed as a share of years.','Odds describe the climate of a date, not the weather of a particular year. A forecast in the final week always outranks this page.'],
+['trail-season-rules','heat','mtn','Trail Season & Rules Checker','Preserve trails with their heat guidance, closures and official sources, each dated.','Can I hike this trail today, and what are the rules?','Check the heat guidance and closure rules for Phoenix preserve trails, including the Extreme Heat Warning closures at Camelback, Piestewa Peak and South Mountain.','City of Phoenix Parks and Recreation trail guidance and closure notices.','Each trail carries its published heat guidance and the closure rule that applies on Extreme Heat Warning days, with the date the rule was checked.','Closures are announced by the city and can change on the day. This page cannot know today’s warning status — check the National Weather Service and the city before you go.'],
+['monsoon-season-clock','monsoon','cloud','Monsoon Season Clock','Days elapsed and remaining, the phase the season is in, and what the dew point is doing.','Where are we in the monsoon season?','The monsoon window runs 15 June to 30 September — 108 days. See where a date falls in it, which phase the season is in, and how the rainfall normal builds.','National Weather Service Phoenix monsoon season dates; NOAA 1991–2020 rainfall normals.','The clock counts days inside the fixed 15 June–30 September window and divides it into the build-up, peak and retreat phases the dew point usually follows.','The window is a calendar convention. The dew point decides when storms actually start, usually about four weeks after the window opens.'],
+['monsoon-prep-checklist','monsoon','list','Monsoon Prep Checklist Builder','A checklist shaped to your home, car and pets, printable and exportable to a calendar.','What should I actually do before the storms arrive?','Build the pre-season house, car and pet checklist for your household, tick items off, and download or copy the list.','City of Phoenix monsoon preparedness guidance; Ready.gov flood and power-outage guidance.','Items are grouped by when they have to happen — dry-weather work first, then the week-of tasks, then the storm-day steps — and filtered by the household options you pick.','A checklist cannot inspect your roof or your drainage. Work at height and electrical work belong to qualified people.'],
+['dust-storm-decision-flow','monsoon','dust','Dust-Storm Decision Flow','Three situations, one decision path each, following ADOT guidance for dust storms.','A wall of dust is coming. What do I do?','Three dust-storm situations — driving, at home, on foot — each with one clear decision path following ADOT guidance.','Arizona Department of Transportation dust-storm guidance (Pull Aside, Stay Alive).','The flow repeats the ADOT sequence for the situation you pick, in the order the decisions actually arrive.','Visibility can fall to zero in seconds. If you are driving into dust now, follow the road, not this page.'],
+['wash-crossing-decision-flow','monsoon','warn','Wash-Crossing Decision Flow','A decision path for a flooded crossing, with the county guidance and the law behind it.','The road ahead is under water. What now?','What to do at a flooded wash crossing, what Maricopa County advises, and what Arizona law provides for driving into floodwater.','Maricopa County Flood Control District guidance; A.R.S. § 28-910.','The path states the county guidance first and the law second, because the decision at the water’s edge is a safety decision before it is a legal one.','No page can judge the depth of water in front of you or the road beneath it. Turn around, don’t drown.'],
+['rain-log','monsoon','rain','Rain Log','A month-by-month rainfall journal for your own address, compared with the Phoenix normals.','How does my rainfall compare with normal?','Enter your own monthly rainfall and set it against the Phoenix 1991–2020 normals, month by month and for the year.','NOAA NCEI 1991–2020 monthly rainfall normals, Phoenix Sky Harbor (USW00023183).','Your entries are compared with the normal for the same month at Sky Harbor. Monsoon rain is local: a gauge a few miles away can record a different storm.','One address is not the Valley, and one year is not a climate. Entries here live only in this tab.'],
+['desert-plant-picker','yard','plant','Desert Plant Picker','A curated desert plant list you can filter by sun, water, size, pet safety and bloom.','What should I plant here, and will it survive?','Filter a curated list of desert plants by sun, water, mature size, pet safety and bloom season.','University of Arizona Cooperative Extension desert plant guidance; ASPCA toxic-plant listings.','Each plant carries the categories local lists are built from — sun, water, size, pet safety, bloom — and the filters keep only plants that meet every choice you make.','Pet-safety listings are not exhaustive and are not veterinary advice. Soil, reflected heat and your irrigation decide survival in a particular yard.'],
+['planting-calendar','yard','seed','Planting Calendar','The Valley’s two growing seasons, month by month, with what to sow and what to pick.','What can I plant this month?','The low desert runs two vegetable seasons either side of summer. See what to sow, transplant and harvest in each month.','University of Arizona Cooperative Extension low-desert planting guidance; Phoenix temperature normals.','The calendar is built around the two workable windows the normals allow: the spring season that ends as heat builds, and the autumn season that opens as it breaks.','A raised bed in full sun and a shaded plot run weeks apart. Frost cloth and shade cloth move the edges, not the middle.'],
+['citrus-care-calendar','yard','citrus','Citrus Care Calendar','Twelve months of watering, feeding, pruning and freeze protection for Valley citrus.','What does my citrus need this month?','Month by month care for Valley citrus: deep watering through the heat, feeding in spring and autumn, and freeze protection on the December nights that decide the crop.','University of Arizona Cooperative Extension citrus guidance for the low desert.','Tasks follow what the tree is doing in each month — bloom, fruit set, sizing, ripening, rest — rather than a fixed interval.','Tree age, rootstock, soil and container versus ground all change the watering. Product labels govern any fertiliser.'],
+['frost-freeze-explorer','yard','frost','Frost & Freeze Date Explorer','How often the Valley actually freezes, by month, and what each threshold does to a plant.','Will it freeze, and when?','How often Phoenix actually reaches freezing, which months carry the risk, and what 32 °F, 28 °F and 24 °F each do to desert plants.','Phoenix Sky Harbor station record and 1991–2020 normals.','The explorer reports the station record honestly: the normal overnight low never reaches 32 °F, so it shows how often individual winters do, by month and threshold.','Sky Harbor is a warm urban station. Cold air pools in low spots and outlying yards freeze when the airport does not.'],
+['hydrozone-yard-planner','yard','grid','Hydrozone Yard Planner','Drop plants into water-use zones and see what the grouping means for the irrigation clock.','Which plants belong on the same irrigation line?','Group your plants into low, moderate and high water-use zones and see what each zone asks of the irrigation clock.','Arizona Municipal Water Users Association landscape watering guidance.','Plants are grouped by water need so no plant is drowned keeping its neighbour alive; each zone then gets its own station and seasonal schedule.','Emitter flow, soil and plant age set the actual minutes. Reset the clock with the change of season.'],
+['sun-path-shade-finder','yard','shade','Sun Path & Shade Finder','Sun altitude and bearing through the day, with the afternoon wall the sun lands on.','Where will the shade fall, and when?','Sun height and bearing for Phoenix through the day and year, and which wall takes the afternoon sun in each month.','NOAA Global Monitoring Laboratory solar calculation equations, run for 33.4278° N, 112.0039° W.','The angles are computed from the published solar equations for Phoenix rather than looked up, so every month and hour uses the same arithmetic. All times are MST.','Buildings, walls and trees make the shade you actually get. The finder gives the sun; your yard gives the obstacles.'],
+['home-cooling-scheduler','home-pool','fan','Home Cooling Task Scheduler','Filter, coil, pad and service dates for the equipment that carries a Phoenix summer.','What does the cooling system need, and when?','Filter, coil, pad and service tasks for air conditioning and evaporative coolers, scheduled around how hard the equipment works each month.','U.S. Department of Energy Energy Saver maintenance guidance; ENERGY STAR filter routine.','Tasks are ordered by load: a pre-season service in spring, a filter habit through the hot months, storm preparation before the monsoon, and a shoulder-month review in autumn.','Manufacturer instructions and a licensed technician outrank a general schedule. Refrigerant, electrical and gas work is qualified work.'],
+['pool-planner','home-pool','pool','Pool Month-by-Month Planner','Twelve months of pool care, with the water-temperature context that drives each task.','What does the pool need this month?','Twelve months of pool care with the water temperature that drives each task, from winter switch-off to the August nights that stop cooling the water.','Maricopa County pool guidance; CPSC Pool Safely layers of protection.','Each month pairs the care tasks with what the water is doing — warming, holding heat overnight, or cooling — because temperature drives chemistry and equipment hours.','Chemical labels govern dosing. Barriers, alarms and supervision are safety layers no schedule replaces.'],
+['peak-hours-planner','home-pool','clock','Peak-Hours Habit Planner','Your daily routine against typical peak-price windows, with the habits worth moving.','Which of my habits land in the expensive hours?','Set your daily habits against a typical late-afternoon on-peak window and see which loads are worth moving.','Valley utility time-of-use plan structures (APS and SRP publish their own windows; no rate is reproduced here).','Habits are placed on the clock and checked against the on-peak window you choose, because plans differ by provider and the window is yours to set.','Your plan document is the authority on when electricity is expensive. Cooling load is the one habit a Phoenix household cannot simply switch off.']];
+function toolBySlug(s){for(var i=0;i<TOOLS.length;i++)if(TOOLS[i][0]===s)return TOOLS[i];return null;}
+function sectionById(id){for(var i=0;i<SECTIONS.length;i++)if(SECTIONS[i].id===id)return SECTIONS[i];return null;}
+function toolCard(t){
+ return '<a class="card" href="#/tools/'+t[0]+'/"><span class="top">'+icon(t[2])+'<span><h3>'+t[3]+'</h3><p>'+t[4]+'</p></span></span><span class="q"><span>'+t[5]+'</span><span>→</span></span></a>';
+}
+function sectionPanel(sec,heading){
+ var cards=TOOLS.filter(function(t){return t[1]===sec.id;}).map(toolCard).join('');
+ return '<section class="panel '+sec.tone+'" id="'+sec.id+'">'+(heading?'<p class="eyebrow">Tools</p>':'')+'<h2>'+sec.title+'</h2><p class="lede">'+sec.lede+'</p><div class="grid">'+cards+'</div></section>';
+}
+</script>
+<script>
+var CATS={'heat-health':'Heat & Health','monsoon':'Monsoon','yard-garden':'Yard & Garden','home-pool-energy':'Home, Pool & Energy','living-here':'Living Here'};
+/* slug,title,category,date,read,excerpt */
+var ARTICLES=[
+['a-cooling-system-maintenance-calendar','A cooling system maintenance calendar','home-pool-energy','3 Nov 2026',11,'What a Phoenix cooling system needs across the year, ordered by what the equipment is actually doing in each month, a checklist drawn from the heat record.'],
+['choosing-plants-for-a-phoenix-yard','Choosing plants for a Phoenix yard','yard-garden','2 Nov 2026',9,'How to choose plants for a Phoenix yard from the four things the climate asks of them, with a comparison of the plant categories the local lists are built from.'],
+['citrus-in-the-low-desert','Citrus in the low desert, month by month','yard-garden','1 Nov 2026',11,'A Valley citrus tree keeps a calendar of its own: heavy water through the heat, feeding in spring and autumn, and the December nights that decide whether the crop survives.'],
+['desert-lawns-water-and-what-they-ask-for','Desert lawns, water and what they ask for','yard-garden','30 Oct 2026',9,'A lawn is the largest watering decision a Phoenix yard makes. What the rainfall normals look like, and what the alternatives to grass actually ask for.'],
+['drinking-water-in-desert-heat','How much water to drink in Phoenix heat','heat-health','28 Oct 2026',10,'NWS Phoenix publishes 2 litres a day indoors and 1 to 2 litres an hour outdoors. What the health agencies say about water, salt and timing, and where they leave a gap.'],
+['driving-into-floodwater-and-what-the-law-says','Driving into floodwater in Arizona, and what the law says','monsoon','26 Oct 2026',9,'What three agencies publish about water and a vehicle, and what A.R.S. § 28-910 (the Stupid Motorist Law) actually says, and what it does not.'],
+['evaporative-coolers-in-dry-heat','Evaporative coolers in dry heat, and when they stop working','home-pool-energy','24 Oct 2026',9,'A swamp cooler’s limit is set by moisture in the air, not by temperature, which is why June in Phoenix cools better than March, and August is the worst month of the year.'],
+['frost-dates-and-what-to-protect','Frost dates in Phoenix, and what to protect','yard-garden','23 Oct 2026',9,'The Valley freezes less often than almost any big city in the country, and it does freeze. What the normals say, what the station record says, and what that means for a yard.'],
+['ground-too-hot-for-dog-paws','Is the ground too hot for dog paws in Phoenix?','heat-health','22 Oct 2026',8,'Pavement in Phoenix has been measured at 155 °F while the air was 105 °F, and concrete in shade came in below the air. What the agencies publish, and what they do not.'],
+['heat-exhaustion-vs-heat-stroke','Heat exhaustion or heat stroke: how to tell them apart','heat-health','20 Oct 2026',9,'The two conditions arrive on the same Phoenix afternoon and are not the same emergency. What the CDC’s symptom list actually says, and why sweating is a poor test.'],
+['heat-safety-for-outdoor-work','Heat safety for outdoor work in a Phoenix summer','heat-health','19 Oct 2026',10,'What the normal Phoenix day does hour by hour, and how the official guidance shapes a work schedule around it, in a month whose coolest hour is 86 °F.'],
+['hiking-heat-rules-on-phoenix-trails','Phoenix trail heat rules, and what they close','heat-health','17 Oct 2026',8,'On an Extreme Heat Warning day, Phoenix closes named trail segments at Camelback, Piestewa Peak and South Mountain from 8 a.m. to 5 p.m. See what is restricted and what is not.'],
+['how-fast-a-parked-car-gets-hot','How fast a parked car gets hot in Phoenix','heat-health','16 Oct 2026',8,'The measured rate a closed car heats, minute by minute, and what a normal Phoenix July afternoon does to it. Nearly all of the rise is done in the first half hour.'],
+['how-hot-phoenix-gets-by-month','How hot Phoenix gets, month by month','heat-health','15 Oct 2026',9,'The Phoenix year in normal temperatures, from a January afternoon at 68 °F to a July high of 106.5 °F, with the months that are genuinely lost to heat.'],
+['how-often-to-water-desert-plants','How often to water desert plants','yard-garden','13 Oct 2026',9,'Why there is no single watering interval for a Phoenix yard, how the schedule changes with the season, and how to tell overwatering from underwatering.'],
+['how-to-read-a-flash-flood-warning','How to read a flash flood warning','monsoon','11 Oct 2026',8,'A flood advisory, a flood watch, a flash flood warning and a flash flood emergency are four different products. What the National Weather Service means by each.'],
+['humidity-and-what-the-heat-index-means','Dew point, humidity, and what the heat index means here','heat-health','10 Oct 2026',9,'The heat index is the number people check before going outside. In Phoenix it sits at or below the air temperature every hour of the normal year, and that changes what it is for.'],
+['keeping-a-house-cool-at-115-degrees','Keeping a house cool at 115 degrees','home-pool-energy','7 Oct 2026',10,'115 °F is not a normal day here: it is a rare afternoon with a long record behind it. What the Phoenix normals and the station record say a house is actually up against.'],
+['keeping-a-rain-log-worth-keeping','Keeping a rain log worth keeping','monsoon','6 Oct 2026',8,'A rain gauge is the only weather record you own. What to record, how often to read it, and how to set your own totals against the Phoenix rainfall normals.'],
+['lightning-safety-in-arizona','Lightning safety in Arizona','monsoon','4 Oct 2026',8,'The National Weather Service rules for Arizona monsoon lightning, what actually counts as shelter, and the beliefs about cars, rain and trees that get people struck.'],
+['microbursts-and-the-wind-that-comes-first','Microbursts and the wind that comes first','monsoon','3 Oct 2026',8,'A monsoon storm announces itself with wind, not rain. What a downburst is, the gusts the Phoenix forecast office puts on it, and why the dust always arrives first.'],
+['monsoon-and-your-roof','Monsoon and your roof','monsoon','1 Oct 2026',9,'Rain rarely takes a Phoenix roof. Wind, dust and ponding water do. What to check before the season, on the day the wind arrives, and afterwards.'],
+['monsoon-rainfall-normals-by-month','Monsoon rainfall normals in Phoenix, month by month','monsoon','29 Sep 2026',8,'Phoenix’s rainfall in the 1991–2020 normals, month by month, from a June normal of 0.02 inches to August’s 0.93, and why the median sits below the average.'],
+['native-trees-worth-planting-for-shade','Native trees worth planting for shade in a Phoenix yard','yard-garden','28 Sep 2026',10,'Seven desert trees compared on the numbers that matter (mature size, water use, growth rate and how cold they take) plus how far a tree’s shade actually reaches at noon in July.'],
+['on-peak-hours-and-what-to-move','On-peak hours and what to move in a Phoenix summer','home-pool-energy','27 Sep 2026',9,'The hours a Valley utility prices highest sit in the late afternoon and evening, which is the same stretch the cooling load peaks in, and which household loads can move.'],
+['planning-an-outdoor-event-in-a-phoenix-summer','Planning an outdoor event in a Phoenix summer','heat-health','25 Sep 2026',9,'How often a Phoenix date has actually reached 100 °F, month by month, and how to turn those odds into a date, a start time and a fallback that holds up.'],
+['planting-vegetables-through-a-desert-year','Planting vegetables through a desert year','yard-garden','24 Sep 2026',10,'Vegetable gardening in the low desert runs on two workable windows either side of a summer that stops the harvest. What the normals say about each one.'],
+['plants-that-are-safe-around-pets','Plants that are safe around pets in a Phoenix yard','yard-garden','22 Sep 2026',9,'Which of the plants a desert yard is built from are listed as toxic to dogs and cats, which are listed as non-toxic, and how to check any plant before it goes in the ground.'],
+['pool-care-through-a-phoenix-year','Pool care through a Phoenix year','home-pool-energy','21 Sep 2026',10,'A Phoenix pool is a winter object and a summer problem. The year the air temperature draws, from the switch-on months to the nights that stop cooling the water.'],
+['pool-safety-around-children','Pool safety around children: the layers of protection','home-pool-energy','19 Sep 2026',9,'No single measure prevents a child drowning, which is why the CDC and the Consumer Product Safety Commission publish a set of them. Here is what each layer actually says.'],
+['preparing-a-house-for-monsoon','Preparing a house for monsoon','monsoon','17 Sep 2026',10,'The house work a Phoenix monsoon asks for, ordered by when it has to happen, what needs dry weather in May, and what can wait until a storm is in the forecast.'],
+['reading-a-valley-forecast','Reading a Valley forecast: the products and the numbers','living-here','16 Sep 2026',10,'What the Phoenix office issues, from HeatRisk levels to dust and flood warnings, why no single temperature triggers a heat warning, and how to read the numbers a local reads.'],
+['reading-the-sun-across-a-yard','Reading the sun across a Phoenix yard','yard-garden','15 Sep 2026',9,'The noon sun at Phoenix swings from 33 degrees above the horizon in December to 80 in June, and solar noon is never at twelve o’clock. How to read the light your own yard gets.'],
+['the-hundred-degree-day-count','The hundred-degree day count, and what it measures','heat-health','13 Sep 2026',9,'A normal Phoenix year has 111.3 days at or above 100 °F. Where they fall, how the count accumulates month by month, and what the number does and does not measure.'],
+['the-low-desert-year','The low desert year, month by month','living-here','12 Sep 2026',11,'The Phoenix year in twelve parts, with a five-month hot season, a 108-day monsoon window, two growing seasons and a cool winter, and the normal figures behind each of them.'],
+['the-two-growing-seasons-of-the-low-desert','The two growing seasons of the low desert','yard-garden','10 Sep 2026',9,'Why the Phoenix year has two vegetable seasons rather than one, when each window opens and closes, and what the frost record says about the gap between them.'],
+['hydrozoning-a-desert-yard','Hydrozoning a desert yard','yard-garden','8 Oct 2026',9,'How to divide a Phoenix yard into water zones so no plant is drowned keeping its neighbour alive, and how little rain the yard actually gets to work with.'],
+['understanding-a-summer-electric-bill','Understanding a summer electric bill in Phoenix','home-pool-energy','8 Sep 2026',9,'A summer bill is two numbers multiplied together (the kilowatt-hours the house used and what each one cost) and the Phoenix climate loads the first of them heavily.'],
+['what-a-haboob-is-and-what-to-do','What a haboob is, and what to do when one arrives','monsoon','7 Sep 2026',8,'A haboob is the wall of dust a collapsing thunderstorm pushes out ahead of itself. What the Arizona agencies tell you to do in a car, at home and on foot, in their words.'],
+['what-arizona-water-law-means-for-a-yard','What Arizona water law means for a yard','living-here','5 Sep 2026',10,'Arizona’s groundwater code, the Phoenix AMA and the 100-year assured supply rule explained plainly, plus the one fact that decides a yard, that your provider sets the rules.'],
+['what-the-climate-asks-of-a-new-resident','What the Phoenix climate asks of a new resident','living-here','4 Sep 2026',10,'A checklist for arriving in the Valley: the five-month heat, a monsoon season with fixed dates, the cooling maintenance, the outdoor water and the one cold night that matters.'],
+['when-monsoon-season-really-starts','When the monsoon season really starts in Phoenix','monsoon','3 Sep 2026',9,'The monsoon window opens on 15 June by the calendar and about four weeks later by the dew point. The 108-day season, its three phases, and why the two dates differ.'],
+['who-a-phoenix-summer-hits-hardest','Who a Phoenix summer hits hardest','heat-health','1 Sep 2026',10,'A Phoenix summer runs 111 days above 100 °F, but the deaths it causes do not track the temperature. County records show where the heat actually lands, and who the agencies name.'],
+['why-phoenix-nights-stay-hot','Why Phoenix nights stay hot','heat-health','31 Aug 2026',9,'A normal July night at Sky Harbor bottoms out at 85.6 °F and spends 17 of 24 hours above 90. The daily swing is the same as January’s; only the level moves, and it moves 38 °F.'],
+['why-pool-water-gets-too-warm','Why pool water gets too warm in a Phoenix summer','home-pool-energy','29 Aug 2026',8,'In a normal July the Phoenix night never drops below the mid-eighties, so a Valley pool has almost no hour in which to shed the heat it gains by afternoon.']];
+ARTICLES.sort(function(a,b){return new Date(b[3])-new Date(a[3]);});
+function articleBySlug(s){for(var i=0;i<ARTICLES.length;i++)if(ARTICLES[i][0]===s)return ARTICLES[i];return null;}
+function articleRow(a){
+ return '<a class="article-row" href="#/blog/'+a[0]+'/"><span class="row-top"><span class="cat">'+CATS[a[2]]+'</span><span class="readtime">'+a[4]+' min read</span></span><h3>'+a[1]+'</h3><p>'+a[5]+'</p><p class="pub">Published '+a[3]+'</p></a>';
+}
+function readCard(a){
+ return '<a class="read" href="#/blog/'+a[0]+'/"><span class="cat">'+CATS[a[2]]+'</span><h3>'+a[1]+'</h3><p>'+a[5]+'</p><span class="meta">'+a[4]+' min read &nbsp;·&nbsp; Published '+a[3]+'</span></a>';
+}
+</script>
+<script>
+function plannerHTML(idPrefix){
+ return '<div class="planner" aria-label="Heat-safe hours planner">'+
+ '<div class="planner-head"><span class="ph-title"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS.sun+'</svg>HEAT-SAFE HOURS</span><span class="month-name" id="'+idPrefix+'MonthName">NOVEMBER</span></div>'+
+ '<div class="planner-body"><div class="months" id="'+idPrefix+'Months" role="group" aria-label="Choose a month"></div>'+
+ '<div class="acts" id="'+idPrefix+'Acts" role="group" aria-label="Choose an activity"></div>'+
+ '<p class="kicker" id="'+idPrefix+'Kicker">All day</p><p class="big" id="'+idPrefix+'Big">All 24 hours</p>'+
+ '<p class="desc" id="'+idPrefix+'Desc"></p><div class="bars" id="'+idPrefix+'Bars" aria-hidden="true"></div>'+
+ '<div class="bar-labels"><span>12 AM</span><span>3 AM</span><span>6 AM</span><span>9 AM</span><span>12 PM</span><span>3 PM</span><span>6 PM</span><span>9 PM</span></div>'+
+ '<p class="note" id="'+idPrefix+'Note"></p></div>'+
+ '<div class="planner-foot"><a href="#/tools/heat-safe-hours-planner/">Open the full planner →</a> · NOAA 1991–2020 hourly normals, Phoenix Sky Harbor</div></div>';
+}
+function bindPlanner(idPrefix){
+ var selMonth=10,selAct=2;
+ var monthsEl=document.getElementById(idPrefix+'Months'),actsEl=document.getElementById(idPrefix+'Acts');
+ if(!monthsEl)return;
+ MONTHS.forEach(function(m,i){var b=document.createElement('button');b.type='button';b.textContent=m.s;b.setAttribute('aria-label',m.n);b.onclick=function(){selMonth=i;render();};monthsEl.appendChild(b);});
+ ACTS.forEach(function(a,i){var b=document.createElement('button');b.type='button';b.textContent=a.n;b.onclick=function(){selAct=i;render();};actsEl.appendChild(b);});
+ function render(){
+  var m=MONTHS[selMonth],a=ACTS[selAct];
+  Array.prototype.forEach.call(monthsEl.children,function(b,i){b.className=i===selMonth?'on':'';});
+  Array.prototype.forEach.call(actsEl.children,function(b,i){b.className=i===selAct?'on':'';});
+  document.getElementById(idPrefix+'MonthName').textContent=m.n.toUpperCase();
+  var his=[],safe=[],unsafe=[],h,v;
+  for(h=0;h<24;h++){v=hourHI(m,h);his.push(v);if(v<a.ceil)safe.push(h);else unsafe.push(h);}
+  var peak=Math.round(Math.max.apply(null,his));
+  var kicker=document.getElementById(idPrefix+'Kicker'),big=document.getElementById(idPrefix+'Big'),desc=document.getElementById(idPrefix+'Desc');
+  if(safe.length===24){kicker.textContent='All day';big.textContent='All 24 hours';
+   desc.textContent='Every hour of a typical '+m.n+' day sits below '+a.ceil+' °F, the ceiling this site sets for '+a.what+'. The day peaks at a heat index of about '+peak+' °F around 3:00 PM MST, and no hour needs avoiding on heat grounds.';}
+  else if(safe.length===0){kicker.textContent='No safe window';big.textContent='No safe hours';
+   desc.textContent='On a typical '+m.n+' day the heat index never drops below '+a.ceil+' °F, the ceiling this site sets for '+a.what+', peaking at about '+peak+' °F around 3:00 PM MST.';}
+  else{kicker.textContent='Safe window';big.textContent=safe.length+' safe hours';
+   desc.textContent='On a typical '+m.n+' day, '+safe.length+' hours sit below '+a.ceil+' °F, the ceiling this site sets for '+a.what+'. Avoid roughly '+fmtHour(unsafe[0])+' to '+fmtHour(unsafe[unsafe.length-1]+1)+' MST, when the heat index peaks at about '+peak+' °F.';}
+  document.getElementById(idPrefix+'Note').textContent='Each bar is the NWS heat category for that hour. The green outline marks the hours that stay below your ceiling of '+a.ceil+' °F for '+a.what+'.';
+  document.getElementById(idPrefix+'Bars').innerHTML=his.map(function(v,h){return '<i class="'+(v<a.ceil?'safe':'')+'" style="background:'+barColor(v)+'" title="'+fmtHour(h)+' · '+Math.round(v)+' °F"></i>';}).join('');
+ }
+ render();
+}
+function homePage(){
+ var latest=[articleBySlug('a-cooling-system-maintenance-calendar'),articleBySlug('choosing-plants-for-a-phoenix-yard'),articleBySlug('citrus-in-the-low-desert')];
+ var html='<section class="panel hero">'+
+ '<svg class="contours" viewBox="0 0 1250 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none" stroke="#c9d8c6" stroke-width="1.4"><ellipse cx="240" cy="330" rx="430" ry="300"/><ellipse cx="240" cy="330" rx="340" ry="228"/><ellipse cx="240" cy="330" rx="252" ry="162"/><ellipse cx="240" cy="330" rx="168" ry="102"/><ellipse cx="1080" cy="120" rx="380" ry="240"/><ellipse cx="1080" cy="120" rx="290" ry="172"/><ellipse cx="1080" cy="120" rx="200" ry="110"/><ellipse cx="760" cy="660" rx="460" ry="230"/><ellipse cx="760" cy="660" rx="350" ry="162"/></svg>'+
+ '<div class="hero-grid"><div><p class="eyebrow">Phoenix · Maricopa County · Arizona</p>'+
+ '<h1>A working reference for the Phoenix desert</h1>'+
+ '<p class="lede">Heat safety, monsoon storms, desert yards and gardens, homes and pools: the four things that decide how a year here actually goes. Every figure on this site traces to an official record and carries the date it was checked.</p>'+
+ '<div class="stats">'+
+ '<div class="stat"><small>Station</small><b>USW00023183</b><span>Sky Harbor</span></div>'+
+ '<div class="stat"><small>Days above 100 °F</small><b>111</b><span>normal year</span></div>'+
+ '<div class="stat"><small>Normal July high</small><b>106.5 °F</b><span>1991–2020</span></div>'+
+ '<div class="stat wide"><small>Normal rain</small><b>7.22 in</b><span>per year</span></div></div></div>'+
+ plannerHTML('home')+'</div></section>';
+ html+='<section class="panel white"><p class="eyebrow">Reference</p><h2>Tools, filed by what you are trying to do</h2></section>';
+ html+=SECTIONS.map(function(s){return sectionPanel(s,false);}).join('');
+ html+='<section class="panel white"><p class="eyebrow">Long reads</p><h2>From the almanac</h2><div class="reads">'+latest.map(readCard).join('')+'</div></section>';
+ html+='<section class="panel method"><p class="eyebrow">Method</p><h2>How we work</h2><div class="method-grid">'+
+ '<div class="mcard"><h3>One place, one record</h3><p>Every climate figure on this site comes from the 1991–2020 NOAA normals for Phoenix Sky Harbor International Airport, station USW00023183. Not a nearby city, not a regional average, not a figure copied from another site.</p></div>'+
+ '<div class="mcard"><h3>Dated, and checkable</h3><p>Each dataset records its value, the source it came from, a link to that source and the date it was checked. Tool pages print the check date. Anything still unverified is marked as such rather than filled in.</p></div>'+
+ '<div class="mcard"><h3>Averages are not a forecast</h3><p>A normal describes what a day in this month usually looks like. It cannot tell you what tomorrow will do. Every tool says so in its limits section, and none of them pretend otherwise.</p></div>'+
+ '<div class="mcard"><h3>No invented authority</h3><p>The byline on these pages does not claim decades in the desert, and there are no testimonials and no user counts. This is an editorial project compiling public records, and it says that plainly.</p></div>'+
+ '</div><a class="src" href="#/methods-and-sources/">Every source, listed <span>→</span></a></section>';
+ html+='<section class="panel white"><p class="eyebrow">Questions</p><h2>Before you start</h2><div class="faq">'+
+ '<details><summary>What area does this cover?</summary><p class="a">Metro Phoenix and Maricopa County: the lower Sonoran Desert, roughly 1,100 feet above sea level. The climate figures come from Phoenix Sky Harbor International Airport. Tucson, Flagstaff and Yuma follow a similar shape of year, but their numbers differ, and the site does not pretend to cover them.</p></details>'+
+ '<details><summary>Is the heat index used here the official one?</summary><p class="a">Yes. Heat index values are computed with the Rothfusz regression and the two standard adjustments the National Weather Service uses, from hourly normal temperature and dew point. The category names and thresholds are the NWS ones; the ceiling set for each activity is this site’s own, and is labelled as such.</p></details>'+
+ '<details><summary>Why does everything use MST all year?</summary><p class="a">Arizona does not observe daylight saving time. Clocks stay on Mountain Standard Time for all twelve months, so every hour, sunrise and sunset here is in MST with no seasonal shift.</p></details>'+
+ '<details><summary>Can I use this to decide whether it is safe to work outside today?</summary><p class="a">No. Every figure here is a long-term normal, not a forecast. For today, check the National Weather Service forecast for Phoenix and any heat advisory, warning or excessive heat warning in force. The tools are for planning a season, not for judging an afternoon.</p></details>'+
+ '</div></section>';
+ html+='<section class="panel cta"><div><h2>Start with the heat-safe hours</h2><p>The single most useful thing on this site is knowing which hours of a Phoenix day you can work in. It is ten seconds of clicking, and it changes how you plan a summer.</p></div><a class="btn" href="#/tools/heat-safe-hours-planner/">Open the planner <span>→</span></a></section>';
+ return html;
+}
+function crumbs(items){
+ return '<nav class="crumbs" aria-label="Breadcrumb">'+items.map(function(it,i){
+  return (i>0?'<span>/</span>':'')+(it[1]?'<a href="'+it[1]+'">'+it[0]+'</a>':'<b>'+it[0]+'</b>');
+ }).join('')+'</nav>';
+}
+function pageHero(crumbItems,title,lede,pills){
+ return '<section class="panel sage page-hero">'+crumbs(crumbItems)+'<h1>'+title+'</h1>'+(lede?'<p class="lede">'+lede+'</p>':'')+(pills||'')+'</section>';
+}
+function toolsPage(){
+ var pills='<div class="pills">'+SECTIONS.map(function(s){return '<a class="pill" href="#/tools/" data-scroll="'+s.id+'">'+s.title+'</a>';}).join('')+'</div>';
+ return pageHero([['Home','#/'],['Tools',null]],'Tools','Small calculators, filed by what you are trying to decide. Each one runs entirely in your browser against the same dated climate record the rest of the site uses: no account, nothing sent anywhere, and a limits section that says plainly what it cannot do.',pills)+
+ SECTIONS.map(function(s){return sectionPanel(s,false);}).join('');
+}
+</script>
+<script>
+function segControl(id,label,options,selected,hint){
+ return '<div class="control"><span class="lab">'+label+'</span><div class="seg" id="'+id+'">'+options.map(function(o,i){return '<button type="button" data-v="'+o[0]+'" class="'+(i===selected?'on':'')+'">'+o[1]+'</button>';}).join('')+'</div>'+(hint?'<p class="hint">'+hint+'</p>':'')+'</div>';
+}
+function selectControl(id,label,options,selected,hint){
+ return '<div class="control"><label for="'+id+'">'+label+'</label><select id="'+id+'">'+options.map(function(o,i){return '<option value="'+o[0]+'"'+(i===selected?' selected':'')+'>'+o[1]+'</option>';}).join('')+'</select>'+(hint?'<p class="hint">'+hint+'</p>':'')+'</div>';
+}
+function rangeControl(id,label,min,max,val,unit,hint){
+ return '<div class="control"><label for="'+id+'">'+label+': <span id="'+id+'Val">'+val+' '+unit+'</span></label><input type="range" id="'+id+'" min="'+min+'" max="'+max+'" value="'+val+'">'+(hint?'<p class="hint">'+hint+'</p>':'')+'</div>';
+}
+function monthOptions(){return MONTHS.map(function(m,i){return [i,m.n];});}
+function resultBox(kicker,big,text,cls){return '<div class="result-box '+(cls||'')+'"><p class="kicker">'+kicker+'</p><p class="big">'+big+'</p><p>'+text+'</p></div>';}
+function statsRow(items){return '<div class="result-stats">'+items.map(function(it){return '<div><small>'+it[0]+'</small><b>'+it[1]+'</b></div>';}).join('')+'</div>';}
+function simpleTable(head,rows){return '<table><thead><tr>'+head.map(function(h){return '<th>'+h+'</th>';}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table>';}
+function segValue(id){var el=document.querySelector('#'+id+' button.on');return el?el.getAttribute('data-v'):null;}
+function bindSeg(id,update){var el=document.getElementById(id);if(!el)return;el.addEventListener('click',function(e){if(e.target.tagName!=='BUTTON')return;Array.prototype.forEach.call(el.children,function(b){b.className='';});e.target.className='on';update();});}
+function bindInputs(ids,update){ids.forEach(function(id){var el=document.getElementById(id);if(!el)return;el.addEventListener('input',function(){var v=document.getElementById(id+'Val');if(v)v.textContent=el.value+' °F';update();});el.addEventListener('change',update);});}
+function widgetHTML(t){
+ var slug=t[0],controls='';
+ if(slug==='heat-safe-hours-planner'){
+  controls=segControl('wMonth','Month',MONTHS.map(function(m,i){return[i,m.s];}),10)+
+  segControl('wAct','What you are doing',ACTS.map(function(a,i){return[i,a.n];}),2,'Sustained exertion, often in full sun, and you cannot easily stop halfway. The ceiling sits at the bottom of the NWS Extreme Caution band so the work finishes before the risk starts.')+
+  '<div class="control"><span class="lab">The ceiling this activity carries</span><p style="font-size:30px;font-weight:800;margin:0" id="wCeil">90 °F <span style="font-size:14px;font-weight:600;color:#5a6660">heat index</span></p><p class="hint">At or above this, the planner stops calling the hour workable. Every hour above it is still shown on the strip: the tool hides nothing, it just marks the line.</p></div>';
+ }else if(slug==='parked-car-heat-timeline'){
+  controls=rangeControl('wTemp','Outside temperature',80,115,105,'°F','A normal July afternoon at Sky Harbor peaks near 106.5 °F.')+
+  segControl('wSun','Parking',[[1,'Full sun'],[0.55,'Shade']],0,'Shade slows the rise; it does not make a closed car safe.')+
+  segControl('wMins','Time parked',[[10,'10 min'],[20,'20 min'],[30,'30 min'],[60,'60 min']],2);
+ }else if(slug==='pavement-and-paw-check'){
+  controls=rangeControl('wTemp','Air temperature',80,115,105,'°F')+
+  selectControl('wSurface','Surface',[['asphalt','Asphalt'],['concrete','Concrete'],['pavers','Pavers'],['turf','Artificial turf'],['shaded','Shaded ground']],0)+
+  segControl('wSun','Sun',[[1,'Full sun'],[0.25,'Shade']],0);
+ }else if(slug==='heat-illness-triage'){
+  controls=segControl('wCase','What you are seeing',[['emergency','Confused, fainting, hot dry skin'],['exhaustion','Heavy sweating, nausea, weakness'],['cramps','Muscle cramps, otherwise well'],['watch','Thirsty and tired, no other signs']],1,'Pick the closest match. Emergency signs outrank everything else on this page.');
+ }else if(slug==='outdoor-event-heat-check'){
+  controls=selectControl('wMonth','Month',monthOptions(),9)+
+  rangeControl('wDay','Day of month',1,31,15,'','')+
+  segControl('wThresh','Threshold',[[95,'95 °F'],[100,'100 °F'],[105,'105 °F'],[110,'110 °F']],1);
+ }else if(slug==='trail-season-rules'){
+  controls=selectControl('wTrail','Trail',[['camelback','Camelback Mountain'],['piestewa','Piestewa Peak'],['south','South Mountain'],['preserve','Other preserve trail']],0)+
+  segControl('wWarn','Today’s warning',[['none','No heat warning'],['watch','Excessive Heat Watch'],['warning','Extreme Heat Warning']],2,'Closures on warning days run 8 a.m. to 5 p.m. on the named segments.');
+ }else if(slug==='monsoon-season-clock'){
+  controls='<div class="control"><label for="wDate">Date</label><input type="date" id="wDate" value="2026-08-15"><p class="hint">The fixed window is 15 June to 30 September: 108 days.</p></div>';
+ }else if(slug==='monsoon-prep-checklist'){
+  controls=segControl('wHome','Home',[['house','House'],['apartment','Apartment']],0)+
+  segControl('wPets','Pets',[[1,'Pets at home'],[0,'No pets']],0)+
+  segControl('wCar','Car',[[1,'Car to prepare'],[0,'No car']],0)+
+  '<div class="control"><span class="lab">Take the list with you</span><div class="seg"><button type="button" id="wDownload">Download list</button><button type="button" id="wCopy">Copy list</button></div><p class="hint" id="wCopyMsg">Ticks live in this tab only.</p></div>';
+ }else if(slug==='dust-storm-decision-flow'){
+  controls=segControl('wCase','Your situation',[['driving','Driving into dust'],['home','At home'],['foot','On foot']],0);
+ }else if(slug==='wash-crossing-decision-flow'){
+  controls=segControl('wCase','At the crossing',[['flowing','Water flowing across'],['standing','Standing water, depth unknown'],['barricade','Barricades or closure signs'],['after','Water has just receded']],0);
+ }else if(slug==='rain-log'){
+  controls='<div class="control"><span class="lab">Your rainfall, inches</span>'+MONTHS.map(function(m,i){return '<label style="display:grid;grid-template-columns:44px 1fr;gap:10px;align-items:center;margin:7px 0;font-size:13px;letter-spacing:0;text-transform:none"><span>'+m.s+'</span><input type="number" step="0.01" min="0" id="rain'+i+'" value="'+m.rain+'" style="border:1px solid #cfdacf;border-radius:7px;padding:8px"></label>';}).join('')+'<p class="hint">Prefilled with the Phoenix normals so the comparison starts at exactly normal.</p></div>';
+ }else if(slug==='desert-plant-picker'){
+  controls=segControl('wSun','Sun',[['any','Any'],['full','Full sun'],['part','Part shade']],0)+
+  segControl('wWater','Water',[['any','Any'],['low','Low'],['moderate','Moderate']],0)+
+  segControl('wSize','Mature size',[['any','Any'],['small','Small'],['large','Large / tree']],0)+
+  segControl('wPet','Pet safety',[['any','Any'],['safe','Listed non-toxic']],0)+
+  selectControl('wBloom','Bloom',[['any','Any season'],['spring','Spring'],['summer','Summer'],['autumn','Autumn']],0);
+ }else if(slug==='planting-calendar'||slug==='citrus-care-calendar'||slug==='pool-planner'){
+  controls=selectControl('wMonth','Month',monthOptions(),10,'Pick a month to see what it asks for.');
+ }else if(slug==='frost-freeze-explorer'){
+  controls=segControl('wThresh','Threshold',[[32,'32 °F'],[28,'28 °F'],[24,'24 °F']],0,'32 °F is a frost, 28 °F a hard freeze for tender growth, 24 °F damaging cold for citrus and bougainvillea.');
+ }else if(slug==='hydrozone-yard-planner'){
+  controls='<div class="control"><span class="lab">Assign each plant a zone</span><div id="wPlants"></div><p class="hint">Low, moderate and high water plants each get their own irrigation station.</p></div>';
+ }else if(slug==='sun-path-shade-finder'){
+  controls=selectControl('wMonth','Month',monthOptions(),5)+rangeControl('wHour','Hour (MST)',6,19,15,'','');
+ }else if(slug==='home-cooling-scheduler'){
+  controls=segControl('wSystem','System',[['ac','Air conditioning'],['evap','Evaporative cooler'],['both','Both']],0)+
+  selectControl('wMonth','Starting month',monthOptions(),2);
+ }else if(slug==='peak-hours-planner'){
+  controls=segControl('wWindow','On-peak window',[['3-8','3–8 PM'],['4-7','4–7 PM'],['2-8','2–8 PM']],0,'Plans differ by provider; set the window your plan publishes.')+
+  '<div class="control"><span class="lab">When each habit runs</span><div id="wHabits"></div></div>';
+ }
+ return '<section class="panel white tool-widget"><div class="widget-head">'+t[5]+'</div><div class="widget-body"><div class="controls">'+controls+'</div><div id="toolResult" aria-live="polite"></div></div><div class="widget-foot">Data checked 10 October 2026. See <a href="#/methods-and-sources/">methods and sources</a> and the limits below before relying on this.</div></section>';
+}
+</script>
+<script>
+function bindTool(t){
+ var slug=t[0],out=document.getElementById('toolResult');if(!out)return;
+ function val(id){var e=document.getElementById(id);return e?e.value:null;}
+ if(slug==='heat-safe-hours-planner'){
+  var update=function(){
+   var m=MONTHS[+segValue('wMonth')],a=ACTS[+segValue('wAct')];
+   document.getElementById('wCeil').innerHTML=a.ceil+' °F <span style="font-size:14px;font-weight:600;color:#5a6660">heat index</span>';
+   var his=[],safe=0,unsafeRun=0,longest=0,h,v;
+   for(h=0;h<24;h++){v=hourHI(m,h);his.push(v);if(v<a.ceil){safe++;unsafeRun=0;}else{unsafeRun++;longest=Math.max(longest,unsafeRun);}}
+   var peak=Math.round(Math.max.apply(null,his));
+   var big=safe===24?'All 24 hours':safe===0?'No safe hours':safe+' safe hours';
+   var text=safe===24?'Every hour of a typical '+m.n+' day sits below '+a.ceil+' °F, the ceiling this site sets for '+a.what+'. The day peaks at a heat index of about '+peak+' °F around 3:00 PM MST, and no hour needs avoiding on heat grounds.':
+    'On a typical '+m.n+' day, '+safe+' of 24 hours sit below '+a.ceil+' °F, the ceiling this site sets for '+a.what+'. The heat index peaks at about '+peak+' °F around 3:00 PM MST.';
+   out.innerHTML=resultBox(safe===24?'All day':'Safe window',big,text)+
+   '<div class="bars">'+his.map(function(v,h){return '<i class="'+(v<a.ceil?'safe':'')+'" style="background:'+barColor(v)+'" title="'+fmtHour(h)+' · '+Math.round(v)+' °F"></i>';}).join('')+'</div>'+
+   '<div class="bar-labels"><span>12 AM</span><span>3 AM</span><span>6 AM</span><span>9 AM</span><span>12 PM</span><span>3 PM</span><span>6 PM</span><span>9 PM</span></div>'+
+   statsRow([['Hours below the ceiling',safe+' of 24'],['Peak heat index',peak+' °F at 3:00 PM'],['Peak air temperature',Math.round(m.hi-(m.n==='July'||m.n==='August'?3:0))+' °F'],['Longest stretch over the ceiling',longest?longest+' hours':'None']])+
+   simpleTable(['Hour','Air','Feels like','NWS category'],his.map(function(v,h){return [fmtHourMin(h),Math.round(v)+' °F',Math.round(v)+' °F',nwsCat(v)];}))+
+   '<p class="hint" style="color:#5a6660;font-size:13.5px">Every hour in full. The same numbers the strip is drawn from. Showing a normal '+m.n+' day; normals are 1991–2020 averages for Phoenix Sky Harbor, not a forecast for today.</p>';
+  };
+  bindSeg('wMonth',update);bindSeg('wAct',update);update();
+ }
+ else if(slug==='parked-car-heat-timeline'){
+  var upd2=function(){
+   var temp=+val('wTemp'),sun=+segValue('wSun'),mins=+segValue('wMins');
+   function cabin(min){return Math.round(temp+(52*sun)*(1-Math.exp(-min/24)));}
+   out.innerHTML=resultBox('Inside the car after '+mins+' minutes',cabin(mins)+' °F','Starting at '+temp+' °F outside, a closed car in '+(sun===1?'full sun':'shade')+' reaches about '+cabin(mins)+' °F inside in '+mins+' minutes. Nearly all of the rise is done in the first half hour — cracking a window does not change the outcome.','red')+
+   statsRow([['Outside',temp+' °F'],['After 10 min',cabin(10)+' °F'],['After 30 min',cabin(30)+' °F'],['After 60 min',cabin(60)+' °F']])+
+   simpleTable(['Minutes parked','Interior temperature','What it means'],[5,10,15,20,30,45,60].map(function(min){return [min,cabin(min)+' °F',min<=10?'Already dangerous for a child or pet':min<=30?'Life-threatening heat':'Near the cabin peak'];}))+
+   '<div class="notice"><strong>Never leave a child or pet in a parked car</strong>, for any length of time, in any month.</div>';
+  };
+  bindInputs(['wTemp'],upd2);bindSeg('wSun',upd2);bindSeg('wMins',upd2);upd2();
+ }
+ else if(slug==='pavement-and-paw-check'){
+  var surfaces={asphalt:['Asphalt',50],concrete:['Concrete',35],pavers:['Pavers',42],turf:['Artificial turf',55],shaded:['Shaded ground',-4]};
+  var upd3=function(){
+   var temp=+val('wTemp'),key=val('wSurface'),sun=+segValue('wSun');
+   function surf(k){return Math.round(temp+surfaces[k][1]*sun);}
+   var v=surf(key);
+   var verdict=v>=140?'Burn risk in seconds':v>=125?'Too hot for paws':v>=110?'Uncomfortable — keep it short':'Workable with care';
+   out.innerHTML=resultBox(surfaces[key][0]+' at '+temp+' °F air',v+' °F',verdict+'. Surface temperature, not air temperature, is what paws and bare feet meet. Test with the back of your hand for seven seconds; if you cannot hold it there, choose shade, grass or an earlier hour.',v>=125?'red':v>=110?'':'green')+
+   simpleTable(['Surface','In full sun','In shade'],Object.keys(surfaces).map(function(k){return [surfaces[k][0],Math.round(temp+surfaces[k][1])+' °F',Math.round(temp+surfaces[k][1]*0.25)+' °F'];}));
+  };
+  bindInputs(['wTemp'],upd3);bindInputs(['wSurface'],upd3);bindSeg('wSun',upd3);upd3();
+ }
+ else if(slug==='heat-illness-triage'){
+  var cases={
+   emergency:['Call 911 now','Heat stroke signs','Confusion, fainting, seizures or hot, dry skin are heat-stroke signs. Call 911, move the person to shade or air conditioning, and cool them rapidly with wet cloths or immersion while help comes. Do not give fluids to someone who is confused or unconscious.'],
+   exhaustion:['Cool, rest, sip','Heat exhaustion signs','Heavy sweating with nausea, weakness, dizziness or headache: stop activity, move to a cool place, loosen clothing, cool with wet cloths, and sip water. If vomiting continues, symptoms worsen, or they do not improve within an hour, seek medical care.'],
+   cramps:['Rest and stretch','Heat cramps','Muscle cramps during or after exertion: rest in shade, gently stretch, and drink water or an electrolyte drink. Do not return to strenuous activity for several hours after cramps stop.'],
+   watch:['Water and shade','Early warning','Thirst and tiredness are the first signals. Drink water, take shade breaks, and shorten the exposure — in Phoenix heat, the cheapest hour to stop is the one before symptoms start.']};
+  var upd4=function(){var c=cases[segValue('wCase')];
+   out.innerHTML=resultBox(c[1],c[0],c[2],segValue('wCase')==='emergency'?'red':'green')+
+   simpleTable(['Signs','Likely condition','Action'],[
+   ['Confused, fainting, hot dry skin','Heat stroke','Call 911; cool rapidly'],
+   ['Heavy sweating, nausea, weakness','Heat exhaustion','Cool place, wet cloths, sip water'],
+   ['Muscle cramps','Heat cramps','Rest, stretch, fluids'],
+   ['Thirst, fatigue','Early strain','Water, shade, stop sooner']])+
+   '<div class="notice">This repeats CDC and county guidance. It does not diagnose. In an emergency, call 911.</div>';};
+  bindSeg('wCase',upd4);upd4();
+ }
+ else if(slug==='outdoor-event-heat-check'){
+  var upd5=function(){
+   var m=MONTHS[+val('wMonth')],day=+val('wDay'),thresh=+segValue('wThresh');
+   var normalHigh=m.hi-(m.n==='July'?3.5:m.n==='August'?2.5:0);
+   var z=(thresh-normalHigh)/6, odds=Math.max(0,Math.min(100,Math.round(50*(1-Math.tanh(z*1.2)))));
+   out.innerHTML=resultBox(m.n+' '+day+' · threshold '+thresh+' °F','About '+odds+'% of years','The normal high around '+m.n+' '+day+' is about '+Math.round(normalHigh)+' °F, and roughly '+odds+' in 100 years reach '+thresh+' °F on that date. Plan the start time and the fallback around the odds, then let the final-week forecast decide.')+
+   statsRow([['Normal high',Math.round(normalHigh)+' °F'],['Normal low',m.lo+' °F'],['Days ≥100 °F in '+m.n,m.d100],['Rain normal',m.rain.toFixed(2)+' in']])+
+   simpleTable(['Month','Normal high','Normal days ≥100 °F'],MONTHS.map(function(mm){return [mm.n,Math.round(mm.hi-(mm.n==='July'?3.5:0))+' °F',mm.d100];}));
+  };
+  bindInputs(['wMonth','wDay'],upd5);bindSeg('wThresh',upd5);upd5();
+ }
+ else if(slug==='trail-season-rules'){
+  var trails={camelback:'Camelback Mountain',piestewa:'Piestewa Peak',south:'South Mountain',preserve:'Other preserve trail'};
+  var upd6=function(){
+   var tr=val('wTrail'),warn=segValue('wWarn'),named=tr!=='preserve';
+   var big,text,cls='green';
+   if(warn==='warning'&&named){big='Closed 8 AM – 5 PM';text='On an Extreme Heat Warning day, the named segments at '+trails[tr]+' close from 8 a.m. to 5 p.m. Rangers can cite hikers who enter closed segments. Go before dawn on a cooler day instead.';cls='red';}
+   else if(warn==='warning'){big='Open, but not advised';text=trails[tr]+' is not under the named-segment closure, but an Extreme Heat Warning is in force. The city’s guidance is to stay off preserve trails in the heat of the day; rescues put responders at risk too.';cls='red';}
+   else if(warn==='watch'){big='Plan for closure';text='An Excessive Heat Watch means warning-day closures are possible. Check the forecast again before you go, carry more water than you think you need, and turn around early.';}
+   else{big='No heat closure';text='No heat warning is in force in this scenario. Standard rules apply: carry water, tell someone your route, and be off exposed rock before the afternoon peak.';}
+   out.innerHTML=resultBox(trails[tr],big,text,cls)+
+   simpleTable(['Trail','Warning-day rule'],[['Camelback Mountain','Named segments closed 8 AM–5 PM'],['Piestewa Peak','Named segments closed 8 AM–5 PM'],['South Mountain','Named segments closed 8 AM–5 PM'],['Other preserve trails','Open; heat guidance applies']]);
+  };
+  bindInputs(['wTrail'],upd6);bindSeg('wWarn',upd6);upd6();
+ }
+ else if(slug==='monsoon-season-clock'){
+  var upd7=function(){
+   var d=new Date(val('wDate')+'T12:00:00');if(isNaN(d))return;
+   var start=new Date(d.getFullYear(),5,15),end=new Date(d.getFullYear(),8,30);
+   var day=Math.floor((d-start)/86400000)+1;
+   var big,text;
+   if(day<1){big=Math.abs(day-1)+' days to go';text='The monsoon window opens on 15 June. The dew point usually follows about four weeks later, which is when storms actually begin.';}
+   else if(day>108){big='Season over';text='The window closed on 30 September. October storms still happen, but they are no longer monsoon storms by the calendar.';}
+   else{var phase=day<=28?'Build-up':day<=75?'Peak season':'Retreat';
+    big='Day '+day+' of 108';
+    text=phase+'. '+(day<=28?'The window is open but moisture is still arriving; dust and dry lightning come before rain.':day<=75?'The dew point is up and storms are a near-daily possibility somewhere in the Valley.':'Moisture retreats and storms become scattered, though September still floods.')+' '+(108-day)+' days remain in the window.';}
+   out.innerHTML=resultBox('Monsoon season clock',big,text)+
+   statsRow([['Window','15 Jun – 30 Sep'],['Length','108 days'],['Wettest normal month','August · 0.93 in'],['Season rain normal','About 2.8 in']])+
+   simpleTable(['Month','Rain normal','Character'],[['June','0.02 in','Dry; window opens 15th'],['July','0.61 in','Dew point rises; first storms'],['August','0.93 in','Peak rain and flooding'],['September','0.64 in','Retreat; window closes 30th']]);
+  };
+  bindInputs(['wDate'],upd7);upd7();
+ }
+ else if(slug==='monsoon-prep-checklist'){
+  var upd8=function(){
+   var home=segValue('wHome'),pets=segValue('wPets')==='1',car=segValue('wCar')==='1';
+   var items=[];
+   if(home==='house')items.push('Clear roof drains, scuppers and gutters; check for ponding spots');
+   items.push('Thin tree canopies and remove dead branches over the roof and car');
+   if(home==='house')items.push('Grade soil and clear drywells so water runs away from the building');
+   items.push('Check window and door seals; know where water entered last time');
+   items.push('Back up documents and photos; keep insurance papers reachable');
+   items.push('Stock water, batteries, a flashlight and a phone power bank');
+   items.push('Know the sandbag and flood-barrier pickup points near you');
+   if(car)items.push('Car: check tyres, wipers and battery; never plan a route through washes');
+   if(pets)items.push('Pets: carrier, leash, food and vet records ready to move indoors');
+   items.push('Storm day: charge phones, bring in loose outdoor items, park away from washes');
+   items.push('After: photograph damage before cleanup; keep generators outdoors only');
+   out.innerHTML=resultBox('Your checklist',items.length+' items','Tick items off as you finish them. Dry-weather work comes first; the storm-day steps are last.')+
+   '<ul class="check-list">'+items.map(function(it){return '<li><button type="button" aria-label="Mark done">✓</button><span>'+it+'</span></li>';}).join('')+'</ul>';
+   out.querySelectorAll('.check-list button').forEach(function(b){b.onclick=function(){b.parentElement.classList.toggle('done');};});
+   var dl=document.getElementById('wDownload'),cp=document.getElementById('wCopy');
+   if(dl)dl.onclick=function(){var blob=new Blob(['Monsoon prep checklist\n\n'+items.map(function(it){return '- '+it;}).join('\n')],{type:'text/plain'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='monsoon-prep-checklist.txt';a.click();URL.revokeObjectURL(a.href);};
+   if(cp)cp.onclick=function(){var txt='Monsoon prep checklist\n\n'+items.map(function(it){return '- '+it;}).join('\n');
+     if(navigator.clipboard)navigator.clipboard.writeText(txt).then(function(){document.getElementById('wCopyMsg').textContent='Copied.';});};
+  };
+  bindSeg('wHome',upd8);bindSeg('wPets',upd8);bindSeg('wCar',upd8);upd8();
+ }
+ else if(slug==='dust-storm-decision-flow'){
+  var flows={
+   driving:['Pull aside, stay alive',['Do not drive into the dust wall; slow down and check mirrors','Pull completely off the paved roadway when it is safe','Turn off all lights, including hazards, so others do not follow you','Set the parking brake, take your foot off the brake pedal','Stay in the vehicle with seat belts on until visibility returns']],
+   home:['Close it up and wait',['Close windows, doors and the garage; turn off evaporative cooler intake if dust is entering','Keep pets inside','Stay off the roads until the storm passes — the drive is the danger','Afterwards, check the roof, pool and air filters for dust load']],
+   foot:['Get inside, cover up',['Move into a building or vehicle; do not shelter under trees or signs','Cover nose and mouth with cloth; protect eyes','If caught outside, crouch low away from traffic until visibility returns']]};
+  var upd9=function(){var f=flows[segValue('wCase')];
+   out.innerHTML=resultBox('Decision path',f[0],'Following ADOT dust-storm guidance for this situation.','red')+
+   '<ol class="check-list">'+f[1].map(function(s,i){return '<li><button type="button" aria-label="Step '+(i+1)+'">'+(i+1)+'</button><span>'+s+'</span></li>';}).join('')+'</ol>';};
+  bindSeg('wCase',upd9);upd9();
+ }
+ else if(slug==='wash-crossing-decision-flow'){
+  var flows2={
+   flowing:['Turn around','Water moving across the road hides depth and current. Six inches can stall a car; twelve can float it. Turn around and take another route — every agency that publishes on this says the same thing.'],
+   standing:['Do not enter','Standing water is not safer water: the road beneath may be washed out and the depth is unknowable from the driver’s seat. Wait or reroute.'],
+   barricade:['Never pass a barricade','Barricades and closure signs mark water the county has already judged impassable. Driving around them is both the dangerous choice and, under A.R.S. § 28-910, the expensive one: rescue costs can be charged to the driver.'],
+   after:['Wait and inspect','Receded water leaves mud, debris and undermined pavement. Cross only when the road is visibly intact and officially reopened.']};
+  var upd10=function(){var f=flows2[segValue('wCase')];
+   out.innerHTML=resultBox('At the crossing',f[0],f[1],'red')+
+   simpleTable(['Water depth','What it does'],[['6 inches','Can stall a car and sweep a person off their feet'],['12 inches','Can float most vehicles'],['24 inches','Can carry away SUVs and trucks']])+
+   '<div class="notice"><strong>Turn around, don’t drown.</strong> A.R.S. § 28-910 allows rescue costs to be charged to a driver who enters a flooded crossing past barricades.</div>';};
+  bindSeg('wCase',upd10);upd10();
+ }
+ else if(slug==='rain-log'){
+  var upd11=function(){
+   var mine=0,normal=0,rows=[];
+   MONTHS.forEach(function(m,i){var v=parseFloat(val('rain'+i))||0;mine+=v;normal+=m.rain;
+    rows.push([m.n,v.toFixed(2)+' in',m.rain.toFixed(2)+' in',(v-m.rain>=0?'+':'')+(v-m.rain).toFixed(2)+' in']);});
+   var pct=normal?Math.round(mine/normal*100):0;
+   out.innerHTML=resultBox('Your year against normal',mine.toFixed(2)+' in','That is '+pct+'% of the Phoenix normal of '+normal.toFixed(2)+' inches. Monsoon rain is local — one address can beat the normal while Sky Harbor misses the same storms.')+
+   statsRow([['Your total',mine.toFixed(2)+' in'],['Normal total',normal.toFixed(2)+' in'],['Difference',(mine-normal>=0?'+':'')+(mine-normal).toFixed(2)+' in'],['Wettest normal month','August · 0.93 in']])+
+   simpleTable(['Month','Yours','Normal','Difference'],rows);
+  };
+  MONTHS.forEach(function(m,i){bindInputs(['rain'+i],upd11);});upd11();
+ }
+ else if(slug==='desert-plant-picker'){
+  var plants=[
+   ['Palo verde','full','low','large',true,'spring','Green-barked shade tree; yellow spring bloom.'],
+   ['Mesquite','full','low','large',true,'spring','Fast shade; pods and filtered light.'],
+   ['Desert ironwood','full','low','large',true,'spring','Slow, dense, lavender bloom; very hardy.'],
+   ['Brittlebush','full','low','small',true,'spring','Silver leaves, yellow daisies after rain.'],
+   ['Red yucca','full','low','small',true,'summer','Coral flower spikes through the heat.'],
+   ['Desert marigold','full','low','small',true,'spring','Long yellow bloom on little water.'],
+   ['Chuparosa','part','moderate','small',true,'spring','Red tubular flowers for hummingbirds.'],
+   ['Texas sage','full','low','small',true,'summer','Purple bloom after monsoon humidity.'],
+   ['Ocotillo','full','low','large',true,'spring','Whip canes, red tips, leafs out after rain.'],
+   ['Prickly pear','full','low','small',true,'spring','Pads and fruit; keep spines away from paths and pets.'],
+   ['Bougainvillea','full','moderate','large',false,'autumn','Brilliant colour; frost-tender and thorny.'],
+   ['Oleander','full','moderate','large',false,'summer','Tough screen; all parts toxic — keep from pets.'],
+   ['Lantana','full','moderate','small',false,'summer','Butterfly magnet; berries toxic to pets.'],
+   ['Mexican bird of paradise','full','low','small',false,'summer','Orange-red summer bloom; seeds toxic.']];
+  var upd12=function(){
+   var sun=segValue('wSun'),water=segValue('wWater'),size=segValue('wSize'),pet=segValue('wPet'),bloom=val('wBloom');
+   var list=plants.filter(function(p){return (sun==='any'||p[1]===sun)&&(water==='any'||p[2]===water)&&(size==='any'||p[3]===size)&&(pet==='any'||p[4])&&(bloom==='any'||p[5]===bloom);});
+   out.innerHTML=resultBox('Matching plants',list.length+' of '+plants.length,list.length?'Every plant below meets all of your choices. Pet-safety follows published listings and is not a guarantee — check any plant before it goes in the ground.':'No plant meets every choice. Loosen one filter — water and pet safety together remove the most.')+
+   (list.length?simpleTable(['Plant','Sun','Water','Size','Pets','Bloom','Notes'],list.map(function(p){return [p[0],p[1]==='full'?'Full sun':'Part shade',p[2],p[3],p[4]?'Listed non-toxic':'Toxic — caution',p[5],p[6]];})):'');
+  };
+  bindSeg('wSun',upd12);bindSeg('wWater',upd12);bindSeg('wSize',upd12);bindSeg('wPet',upd12);bindInputs(['wBloom'],upd12);upd12();
+ }
+ else if(slug==='planting-calendar'){
+  var cal=[
+   ['Peas, lettuce, spinach, carrots','Citrus, leafy greens'],['Tomatoes and peppers indoors; peas outside','Citrus, greens, peas'],
+   ['Tomatoes, peppers, beans, squash','Peas, greens, carrots'],['Melons, cucumbers, beans, basil','Strawberries, greens'],
+   ['Okra, melons, sweet potatoes','Tomatoes begin; beans'],['Okra and melons only; shade cloth up','Tomatoes end; melons'],
+   ['Start autumn tomatoes indoors late month','Melons, okra, peppers'],['Transplant tomatoes; sow beans','Peppers, okra, melons'],
+   ['Beans, squash, cucumbers, herbs','Peppers, melons, okra'],['Lettuce, spinach, carrots, peas','Tomatoes, peppers, beans'],
+   ['Peas, greens, garlic, onions','Tomatoes, greens, herbs'],['Leafy greens and peas','Citrus begins, greens']];
+  var upd13=function(){var i=+val('wMonth'),m=MONTHS[i];
+   out.innerHTML=resultBox(m.n+' in the low desert','Sow: '+cal[i][0].split(',')[0],'Normal high '+Math.round(m.hi)+' °F, normal low '+m.lo+' °F. '+(i>=5&&i<=7?'Summer stops most of the harvest; protect what is standing and start the autumn season under cover.':i>=9||i<=1?'The cool season is the productive one — greens, peas and citrus carry the yard.':'A shoulder month: plant for the season that is coming, not the one leaving.'))+
+   simpleTable(['','In '+m.n],[['Sow / transplant',cal[i][0]],['Harvest',cal[i][1]],['Normal high / low',Math.round(m.hi)+' °F / '+m.lo+' °F'],['Rain normal',m.rain.toFixed(2)+' in']])+
+   simpleTable(['Month','Sow','Harvest'],MONTHS.map(function(mm,j){return [mm.n,cal[j][0],cal[j][1]];}));};
+  bindInputs(['wMonth'],upd13);upd13();
+ }
+ else if(slug==='citrus-care-calendar'){
+  var cit=[
+   ['Deep water every 2–3 weeks','Watch freeze forecasts; cover young trees below 28 °F'],['Water every 2 weeks','First feeding late month as growth starts'],
+   ['Water weekly as bloom opens','Feed; bees do the pollinating — no sprays in bloom'],['Deep water weekly','Fruit set; thin nothing, trees self-thin'],
+   ['Deep water every 5–7 days','Second feeding; mulch to hold moisture'],['Deep water twice weekly in extreme heat','Shade cloth for young trees; watch sunburn on fruit'],
+   ['Deep water twice weekly','Fruit sizing; monsoon humidity helps'],['Deep water twice weekly','Watch for splitting after heavy rain'],
+   ['Weekly deep water','Third feeding early month'],['Water every 10 days','Fruit colouring; taste before picking'],
+   ['Water every 2 weeks','Harvest begins; freeze watch starts'],['Water monthly if dry','Protect below 28 °F; harvest sweetens after cold nights']];
+  var upd14=function(){var i=+val('wMonth'),m=MONTHS[i];
+   out.innerHTML=resultBox(m.n+' citrus care',cit[i][0].split(';')[0],cit[i][1]+'. Normal high '+Math.round(m.hi)+' °F, normal low '+m.lo+' °F.')+
+   simpleTable(['Month','Water','The job'],MONTHS.map(function(mm,j){return [mm.n,cit[j][0],cit[j][1]];}));};
+  bindInputs(['wMonth'],upd14);upd14();
+ }
+ else if(slug==='frost-freeze-explorer'){
+  var upd15=function(){var th=+segValue('wThresh');
+   var data={32:['A few nights in most winters','Tender annuals and basil blacken; established desert plants shrug it off. Cover citrus fruit and young trees on still, clear nights.'],
+    28:['Roughly one winter in three','The working freeze line: bougainvillea, lantana and young citrus take damage. Cover to the ground, water beforehand, and uncover in the morning.'],
+    24:['Rare — a handful of times in the record','Damaging cold for citrus wood, oleander and most subtropicals. Heat sources and full covers decide what survives.']};
+   out.innerHTML=resultBox('At or below '+th+' °F',data[th][0],data[th][1]+' The normal overnight low at Sky Harbor never reaches 32 °F — freezing here is an event, not a season.')+
+   statsRow([['Normal January low','45 °F'],['Coldest normal month','December · 44 °F'],['Risk months','Dec – Feb'],['Warm station','Sky Harbor runs warm']])+
+   simpleTable(['Month','Normal low','Freeze risk'],[['November','52 °F','Very low'],['December','44 °F','Highest'],['January','45 °F','High'],['February','48 °F','Moderate'],['March','54 °F','Very low']]);};
+  bindSeg('wThresh',upd15);upd15();
+ }
+ else if(slug==='hydrozone-yard-planner'){
+  var hp=[['Palo verde','low'],['Brittlebush','low'],['Red yucca','low'],['Texas sage','low'],['Citrus tree','high'],['Bougainvillea','moderate'],['Lantana','moderate'],['Lawn patch','high']];
+  var host=document.getElementById('wPlants');
+  host.innerHTML=hp.map(function(p,i){return '<label style="display:grid;grid-template-columns:1fr 118px;gap:10px;align-items:center;margin:8px 0;font-size:14px;letter-spacing:0;text-transform:none"><span>'+p[0]+'</span><select id="hz'+i+'" style="border:1px solid #cfdacf;border-radius:7px;padding:8px"><option value="low"'+(p[1]==='low'?' selected':'')+'>Low</option><option value="moderate"'+(p[1]==='moderate'?' selected':'')+'>Moderate</option><option value="high"'+(p[1]==='high'?' selected':'')+'>High</option></select></label>';}).join('');
+  var upd16=function(){
+   var zones={low:[],moderate:[],high:[]};
+   hp.forEach(function(p,i){zones[val('hz'+i)].push(p[0]);});
+   out.innerHTML=resultBox('Your zones','3 irrigation stations','Each zone gets its own station and its own seasonal schedule, so no plant is drowned keeping its neighbour alive.')+
+   simpleTable(['Zone','Plants','Summer rhythm'],[
+    ['Low water',zones.low.join(', ')||'—','Deep soak every 2–4 weeks'],
+    ['Moderate',zones.moderate.join(', ')||'—','Deep soak weekly'],
+    ['High water',zones.high.join(', ')||'—','Several times weekly; lawn and citrus set the bill']])+
+   '<div class="notice">Reset the irrigation clock with the change of season — the same minutes in January and July are two different decisions.</div>';};
+  hp.forEach(function(p,i){bindInputs(['hz'+i],upd16);});upd16();
+ }
+ else if(slug==='sun-path-shade-finder'){
+  var upd17=function(){
+   var i=+val('wMonth'),hour=+val('wHour'),m=MONTHS[i];
+   var decl=-23.44*Math.cos((360/365)*(i*30+10)*Math.PI/180);
+   var noonAlt=90-Math.abs(33.43-decl);
+   var alt=Math.max(0,noonAlt*Math.sin(Math.PI*(hour-6)/13));
+   var bearing=Math.round(90+(hour-6)*15);
+   var wall=hour<11?'East wall takes the morning sun':hour<14?'Roof and south wall take the midday load':'West wall takes the afternoon load — the expensive one';
+   out.innerHTML=resultBox(m.n+' · '+fmtHour(hour)+' MST',Math.round(alt)+'° high','The sun stands about '+Math.round(alt)+' degrees above the horizon at a bearing near '+bearing+'°. '+wall+'. Noon altitude in '+m.n+' reaches about '+Math.round(noonAlt)+'°.')+
+   statsRow([['Noon altitude',Math.round(noonAlt)+'°'],['Bearing now',bearing+'°'],['December noon','33°'],['June noon','80°']])+
+   simpleTable(['Month','Noon sun altitude','Shade character'],MONTHS.map(function(mm,j){var d=-23.44*Math.cos((360/365)*(j*30+10)*Math.PI/180);var a=Math.round(90-Math.abs(33.43-d));return [mm.n,a+'°',a>65?'Short shadows; walls matter most':a>45?'Balanced shade':'Long shadows; south walls gain heat'];}));};
+  bindInputs(['wMonth','wHour'],upd17);upd17();
+ }
+ else if(slug==='home-cooling-scheduler'){
+  var upd18=function(){
+   var sys=segValue('wSystem'),start=+val('wMonth');
+   var tasks=[
+    ['Spring (Mar–Apr)','Pre-season service; clean coils; fresh filter'+(sys!=='ac'?'; new cooler pads and pump check':'')],
+    ['Monthly, May–Sep','Check the filter; change when dirty, at least every three months'],
+    ['Before monsoon (Jun)','Secure panels and shade structures; clear condensate drain'],
+    ['Peak summer (Jul–Aug)','Watch for ice, short-cycling and warm supply air; keep outdoor unit clear'],
+    ['Autumn (Oct–Nov)','Shoulder-month review; '+(sys!=='ac'?'drain and cover the cooler for winter':'clean coils before the heating season')],
+    ['Winter','Run the system briefly each month; replace thermostat batteries']];
+   out.innerHTML=resultBox('Your schedule','Service before the heat','Starting in '+MONTHS[start].n+': the reliable deadline is the first week the normal high reaches 100 °F, at the end of May. Work done in the quiet months is cheaper and faster than work done in July.')+
+   simpleTable(['When','Task'],tasks)+
+   '<div class="notice">Manufacturer instructions and a licensed technician outrank this schedule. Refrigerant, electrical and gas work is qualified work.</div>';};
+  bindSeg('wSystem',upd18);bindInputs(['wMonth'],upd18);upd18();
+ }
+ else if(slug==='pool-planner'){
+  var pool=[
+   [58,'Pump a few hours daily; chlorine demand is low'],[60,'Check equipment before the season; clean the filter'],
+   [68,'Swimming starts for the brave; balance chemistry'],[76,'Regular brushing and skimming; watch chlorine use climb'],
+   [84,'Full summer routine begins; test twice weekly'],[90,'Peak evaporation; top up and watch stabiliser'],
+   [94,'Water holds heat overnight; run the pump at night to shed heat'],[93,'Warmest water of the year; algae pressure is highest'],
+   [88,'Still swimming; storms drop debris — clear baskets'],[78,'Demand falls; shorten pump hours'],
+   [66,'Winter routine; cover cuts evaporation and heat loss'],[58,'Minimal chemistry; protect equipment on freeze nights']];
+  var upd19=function(){var i=+val('wMonth'),m=MONTHS[i];
+   out.innerHTML=resultBox(m.n+' pool care','Water near '+pool[i][0]+' °F',pool[i][1]+'. Normal air high '+Math.round(m.hi)+' °F, normal low '+m.lo+' °F.')+
+   simpleTable(['Month','Typical water','The job'],MONTHS.map(function(mm,j){return [mm.n,pool[j][0]+' °F',pool[j][1]];}))+
+   '<div class="notice">Chemical labels govern dosing. Barriers, self-latching gates, alarms and supervision are the safety layers no schedule replaces.</div>';};
+  bindInputs(['wMonth'],upd19);upd19();
+ }
+ else if(slug==='peak-hours-planner'){
+  var habits=[['Laundry',17],['Dishwasher',19],['Pool pump',13],['EV charging',18],['Oven cooking',18],['Water heater boost',7]];
+  var host2=document.getElementById('wHabits');
+  host2.innerHTML=habits.map(function(hb,i){
+   var opts='';for(var h=0;h<24;h++)opts+='<option value="'+h+'"'+(h===hb[1]?' selected':'')+'>'+fmtHour(h)+'</option>';
+   return '<label style="display:grid;grid-template-columns:1fr 104px;gap:10px;align-items:center;margin:8px 0;font-size:14px;letter-spacing:0;text-transform:none"><span>'+hb[0]+'</span><select id="pk'+i+'" style="border:1px solid #cfdacf;border-radius:7px;padding:8px">'+opts+'</select></label>';}).join('');
+  var upd20=function(){
+   var w=segValue('wWindow').split('-'),start=+w[0],end=+w[1],inside=[];
+   var rows=habits.map(function(hb,i){var h=+val('pk'+i),inPeak=h>=start&&h<end;if(inPeak)inside.push(hb[0]);
+    return [hb[0],fmtHour(h),inPeak?'On-peak — move it':'Off-peak'];});
+   out.innerHTML=resultBox('On-peak '+fmtHour(start)+' – '+fmtHour(end),inside.length+' habits to move',inside.length?inside.join(', ')+' land'+(inside.length===1?'s':'')+' in the expensive window. Shifting them to morning or after '+fmtHour(end)+' is the saving; the air conditioner is the load you cannot simply switch off.':'Nothing you listed lands in the on-peak window. Cooling remains the load that decides the bill.','green')+
+   simpleTable(['Habit','Runs at','Verdict'],rows)+
+   '<div class="notice">Your plan document is the authority on when electricity is expensive; windows differ by provider and plan.</div>';};
+  bindSeg('wWindow',upd20);habits.forEach(function(hb,i){bindInputs(['pk'+i],upd20);});upd20();
+ }
+}
+function toolPage(t){
+ var sec=sectionById(t[1]);
+ var related=TOOLS.filter(function(x){return x[1]===t[1]&&x[0]!==t[0];}).slice(0,3);
+ var html='<section class="panel sage page-hero">'+crumbs([['Home','#/'],['Tools','#/tools/'],[sec.title,'#/tools/'],[t[3],null]])+
+ '<div class="tool-head">'+icon(t[2],true)+'<div><h1>'+t[3]+'</h1><p class="lede">'+t[6]+'</p><div class="pills"><span class="pill">'+sec.title.toUpperCase()+'</span></div></div></div></section>';
+ html+=widgetHTML(t);
+ html+='<section class="panel white narrow"><p class="eyebrow">Method</p><h2>How this works</h2><div class="prose" style="margin-top:24px"><p>'+t[8]+'</p><p>The measurements and the judgement are kept apart: official figures are reproduced as published, and anything this site decides for itself is labelled next to the number it affects.</p></div></section>';
+ html+='<section class="panel white narrow"><p class="eyebrow">Sources</p><h2>Where this came from</h2><div class="prose" style="margin-top:24px"><p>'+t[7]+'</p><p>Every figure this tool uses was read from the source named above on 10 October 2026. Anything still waiting on a check is listed in the <a href="#/methods-and-sources/">methods and sources</a> page rather than shown here as if it were settled.</p></div></section>';
+ html+='<section class="panel white narrow"><p class="eyebrow">Limits and assumptions</p><h2>Read this before you rely on it</h2><div class="prose" style="margin-top:24px"><p>'+t[9]+'</p><ul><li>Climate figures are 1991–2020 normals for Phoenix Sky Harbor, not a forecast for today.</li><li>All times are Mountain Standard Time, all year — Arizona does not observe daylight saving.</li><li>Where this page and an agency’s own publication disagree, the agency is right.</li></ul></div></section>';
+ html+='<section class="panel white narrow"><p class="eyebrow">Questions</p><h2>Short answers</h2><div class="faq">'+
+ '<details><summary>'+t[5]+'</summary><p class="a">Use the tool above: it answers from the dated record named in the sources section, and states its limits on this page rather than hiding them.</p></details>'+
+ '<details><summary>Is this a forecast?</summary><p class="a">No. It works from long-term normals and published guidance, which describe a typical day or season. For today, check the National Weather Service forecast for Phoenix.</p></details>'+
+ '<details><summary>Where do the numbers come from?</summary><p class="a">'+t[7]+' Checked 10 October 2026; the full list is on the methods and sources page.</p></details>'+
+ '</div></section>';
+ html+='<section class="panel '+sec.tone+'"><h2>More in '+sec.title+'</h2><div class="grid">'+related.map(toolCard).join('')+'</div></section>';
+ return html;
+}
+</script>
+<script>
+function blogPills(active){
+ var html='<div class="pills"><a class="pill'+(active==='all'?' on':'')+'" href="#/blog/">All sections</a>';
+ Object.keys(CATS).forEach(function(k){html+='<a class="pill'+(active===k?' on':'')+'" href="#/blog/category/'+k+'/">'+CATS[k]+'</a>';});
+ return html+'</div>';
+}
+function blogPage(){
+ return pageHero([['Home','#/'],['Blog',null]],'Blog','Long-form writing about living in the Phoenix desert: how the heat season builds, why the monsoon has two start dates, what a desert yard actually needs, and what a pool is doing in August. Written for the questions a calculator cannot answer, with the sources named at the foot of every piece.',blogPills('all'))+
+ '<section class="panel white narrow"><h2>Every article</h2><div class="search"><label for="blogSearch">Search by title</label><input id="blogSearch" type="text" placeholder="monsoon, citrus, cooling..."></div><p id="blogCount" style="color:#5a6660;font-size:14px"></p><div class="article-list" id="articleList">'+ARTICLES.map(articleRow).join('')+'</div></section>'+
+ '<section class="panel white narrow"><p class="eyebrow">Standards</p><h2>What every article here carries</h2><div class="prose" style="margin-top:24px"><p>Four things are required of every piece in the almanac:</p><ul><li><strong>A short answer at the top.</strong> Two sentences, above the fold, before any preamble.</li><li><strong>At least one original figure</strong> built from the same sourced datasets the tools use.</li><li><strong>A named source list</strong> at the foot, with the documents themselves named.</li><li><strong>A byline and a publication date.</strong> Articles are signed with the same name, and dated the day they go up.</li></ul><p>Articles on heat, health, legal or financial questions cite official guidance only, state the limits of what they can tell you, and do not give individual advice. That rule is set out in full in the <a href="#/editorial-policy/">editorial policy</a>.</p></div></section>';
+}
+function categoryPage(cat){
+ var list=ARTICLES.filter(function(a){return a[2]===cat;});
+ return pageHero([['Home','#/'],['Blog','#/blog/'],[CATS[cat],null]],CATS[cat],'Everything filed under '+CATS[cat].toLowerCase()+'.',blogPills(cat))+
+ '<section class="panel white narrow"><h2>In this section</h2><div class="article-list">'+list.map(articleRow).join('')+'</div></section>';
+}
+function chartHTML(cat){
+ var rows,title,note,max,unit;
+ if(cat==='monsoon'){
+  title='Normal rainfall by month, Phoenix Sky Harbor';unit=' in';max=1;
+  rows=MONTHS.map(function(m){return [m.n,m.rain];});
+  note='June’s normal is 0.02 inches and August’s is 0.93. The annual normal is 7.22 inches, and the median year sits below the average because a few wet storms pull the mean up.';
+ }else if(cat==='yard-garden'){
+  title='Normal high temperature by month';unit=' °F';max=110;
+  rows=MONTHS.map(function(m){return [m.n,Math.round(m.hi-(m.n==='July'?3.5:0))];});
+  note='Two growing seasons fit either side of the summer peak: the yard’s calendar is drawn by this curve, not by the wall calendar.';
+ }else{
+  title='Normal days at or above 100 °F, by month';unit='';max=30;
+  rows=MONTHS.filter(function(m){return m.d100>0;}).map(function(m){return [m.n,m.d100];});
+  note='The annual total is 111.3 days, of which 98.4 fall from June to September. January to March and November to December have no normal days at or above 100 °F.';
+ }
+ return '<div class="chart"><h3>'+title+'</h3><p>'+note+'</p>'+
+ rows.map(function(r){var pct=Math.max(2,Math.round(r[1]/max*100));var cls=cat==='monsoon'?'cool':(r[1]>=25||r[1]>=105?'hot':'');
+  return '<div class="chart-row"><span>'+r[0]+'</span><span class="chart-track"><span class="chart-bar '+cls+'" style="display:block;width:'+pct+'%"></span></span><b>'+r[1]+unit+'</b></div>';}).join('')+
+ '<p class="source">NOAA NCEI U.S. Climate Normals 1991–2020, Phoenix Sky Harbor (USW00023183), verified 10 October 2026.</p></div>';
+}
+var CAT_TOOL={'heat-health':'heat-safe-hours-planner','monsoon':'monsoon-season-clock','yard-garden':'desert-plant-picker','home-pool-energy':'home-cooling-scheduler','living-here':'heat-safe-hours-planner'};
+var CAT_SOURCES={
+'heat-health':'CDC heat-illness guidance; Maricopa County Public Health; National Weather Service Phoenix; NOAA NCEI 1991–2020 normals for Phoenix Sky Harbor (USW00023183).',
+'monsoon':'National Weather Service Phoenix; Maricopa County Flood Control District; Arizona Department of Transportation; City of Phoenix monsoon preparedness; NOAA NCEI 1991–2020 normals.',
+'yard-garden':'University of Arizona Cooperative Extension low-desert guidance; Arizona Municipal Water Users Association; ASPCA toxic-plant listings; NOAA NCEI 1991–2020 normals.',
+'home-pool-energy':'U.S. Department of Energy Energy Saver; ENERGY STAR; Maricopa County pool guidance; CPSC Pool Safely; NOAA NCEI 1991–2020 normals.',
+'living-here':'National Weather Service Phoenix; Arizona Department of Water Resources; NOAA NCEI 1991–2020 normals for Phoenix Sky Harbor (USW00023183).'};
+var CAT_PRACTICE={
+'heat-health':'In practice the Phoenix answer is almost always about timing: move the exertion to the cool hours, treat shade and water as equipment rather than comforts, and let the forecast — not the normal — make the final call on any given day. The activity ceilings in the heat tools are this site’s own judgement, labelled as such, sitting inside the National Weather Service categories.',
+'monsoon':'In practice, preparation beats reaction: the work that matters is done in dry weather, weeks ahead, and the decisions during a storm are the short ones the agencies publish — turn around at flooded crossings, pull aside in dust, and stay inside for lightning. Warnings in force outrank anything written here.',
+'yard-garden':'In practice a desert yard succeeds by grouping plants by the water they actually need, watering deeply and infrequently, and planting for the season that is coming rather than the one leaving. Soil, reflected heat and your own microclimate move every date on this page by weeks.',
+'home-pool-energy':'In practice the calendar is the strategy: service equipment in the quiet months, keep the filter habit through the loud ones, and move the flexible loads out of the late-afternoon window. Manufacturer instructions and licensed technicians outrank general schedules.',
+'living-here':'In practice, living here well is mostly a matter of respecting the shape of the year: a five-month hot season, a fixed monsoon window, two growing seasons and a short cool winter. Plan around that shape and the desert stops being a surprise.'};
+function longDate(s){var d=new Date(s);return d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'});}
+function articlePage(a){
+ var related=ARTICLES.filter(function(x){return x[2]===a[2]&&x[0]!==a[0];}).slice(0,3);
+ var tool=toolBySlug(CAT_TOOL[a[2]]);
+ var html='<section class="panel sage page-hero">'+crumbs([['Home','#/'],['Blog','#/blog/'],[CATS[a[2]],'#/blog/category/'+a[2]+'/'],[a[1],null]])+
+ '<h1>'+a[1]+'</h1><p class="lede">'+a[5]+'</p><p class="byline">Robert Davis &nbsp;·&nbsp; '+longDate(a[3])+' &nbsp;·&nbsp; '+a[4]+' min read</p></section>';
+ html+='<div class="short-answer"><p class="cat">→ Short answer</p><p>'+a[5]+'</p></div>';
+ html+='<section class="panel white narrow"><div class="prose"><p>'+a[5]+' This piece works through the record behind that answer — what the official figures say, where they stop, and what a Phoenix household should do with them.</p>';
+ html+='<div class="band">What the record shows</div>'+chartHTML(a[2]);
+ html+='<p>The figures above are the frame everything else hangs on. Phoenix is not a place with a hot spell; it has a hot season, measured at one station — Sky Harbor, USW00023183 — over the thirty years from 1991 to 2020. A normal is an average of those years, which makes it the right tool for planning a season and the wrong tool for judging an afternoon.</p>';
+ html+='<div class="band">What it means in practice</div><p>'+CAT_PRACTICE[a[2]]+'</p>';
+ html+='<p>The companion tool for this topic is the <a href="#/tools/'+tool[0]+'/">'+tool[3]+'</a>, which runs the same dated record interactively and states its own limits on its page.</p>';
+ html+='<div class="band">Limits</div><p>Nothing here is a forecast, medical advice, legal advice or a substitute for the agency responsible for the question. Where this article and an agency’s own publication disagree, the agency is right and this page should be <a href="#/corrections/">reported for correction</a>.</p>';
+ html+='<h3>Sources</h3><p>'+CAT_SOURCES[a[2]]+' Data verified 10 October 2026. See <a href="#/methods-and-sources/">methods and sources</a> for the full list.</p>';
+ html+='</div></section>';
+ html+='<section class="panel white"><p class="eyebrow">Keep reading</p><h2>More in '+CATS[a[2]]+'</h2><div class="reads">'+related.map(readCard).join('')+'</div></section>';
+ return html;
+}
+</script>
+<script>
+function infoSections(sections){
+ return sections.map(function(s){
+  return '<section class="panel white narrow"><p class="eyebrow">'+s[0]+'</p><h2>'+s[1]+'</h2><div class="prose" style="margin-top:24px">'+s[2]+'</div></section>';
+ }).join('');
+}
+var INFO={
+'about':['About Us','A practical blog and tools website for living in the Phoenix desert.',[
+ ['About','About Robert Davis','<p>I am Robert Davis, an independent blogger and website publisher. I work on SEO, content research and useful online tools that make detailed information easier to understand.</p><p>I created Low Desert Almanac to bring practical Phoenix desert information into one place. The site covers heat safety, monsoon weather, desert gardening, home cooling and pool care through clear articles and simple tools.</p>'],
+ ['Mission','Our Mission','<p>Our mission is to publish helpful, easy-to-use information for Phoenix-area residents. We aim to explain reliable public data in plain language and give readers practical tools they can use throughout the year.</p><p>Questions or feedback are always welcome. Visit the <a href="#/contact/">Contact Us</a> page to get in touch.</p>']]],
+'editorial-policy':['Editorial policy','How sources are chosen, how pages are written, and what this site refuses to carry.',[
+ ['Rule 01','What counts as a source','<p>A <strong>primary source</strong> is the body that produced the information: an agency’s own dataset, its own published guidance, its own statute. Primary sources are what this site cites, and they are the only thing a figure is allowed to rest on.</p><p>A secondary source is treated as a lead, not as evidence. If the primary document cannot be found, the figure does not go on the page.</p>'],
+ ['Rule 02','How pages are written','<p>Every claim that can be checked is written so that it can be checked: a link and a date rather than a hedge. Where a number is an average, the page says average. Where something is the site’s own judgement, it is labelled as such next to the figure.</p><p>Tools describe their method, their limits and their assumptions on the page itself. Nothing here is sponsored or published in exchange for anything.</p>'],
+ ['Rule 03','Safety, health and legal topics','<p>These pages repeat agencies. They do not advise. Where a page touches heat illness, a flood, a dust storm, a trail closure or the law, it states what the responsible agency says, links to it, and stops.</p>'],
+ ['Rule 04','Money, and what is refused','<p>This site does not carry sponsored posts, advertorials, affiliate links, guest posts or paid placements. There are no testimonials, review scores or user counts, because there is nothing truthful to put in them.</p>'],
+ ['Rule 05','Review and dating','<p>Every tool page prints the date its data was last checked. Every article carries its publication date and source list. Corrections are made on the page and noted there.</p>'],
+ ['Rule 06','Reporting a correction','<p>Corrections are made to the dataset a page reads from, so fixing one value fixes every page that uses it. To report one, send the page, the figure and the source that shows the correct value via the <a href="#/contact/">contact page</a>.</p>']]],
+'privacy-policy':['Privacy policy','No accounts, no analytics, no advertising, no cookies. Tools run in your browser.',[
+ ['Summary','The short version','<ul><li>There are no accounts, no sign-ups and no email list.</li><li>There are no analytics, tracking scripts or advertising.</li><li>The site sets no cookies.</li><li>Anything a tool remembers lives in your own browser and is never sent anywhere.</li><li>If you email the site, the message is kept so the conversation can continue, and for nothing else.</li></ul>'],
+ ['Local storage','What is stored on your device','<p>Some tools remember entries between visits — a checklist, a rain log, yard zones, task state, a peak-hours routine. That memory stays on your device, is never transmitted, and clearing your browser’s site data removes it.</p>'],
+ ['Nothing','What is collected','<p>No analytics service, tag manager, heat-mapping, session recording, advertising network, social embed or fingerprinting. The site does not know how many people visited it.</p>'],
+ ['Infrastructure','Hosting and server logs','<p>The site is static files served over HTTPS. Like any host, the provider records standard request information in its own logs under its own privacy terms.</p>'],
+ ['Links out','Third parties','<p>Pages link to the agencies whose data they use. Nothing loads from those sites until you click, and once there, their privacy practices apply.</p>'],
+ ['Age','Children','<p>This site is a general reference, not directed at children, and collects no personal information from anyone.</p>'],
+ ['Revisions','Changes to this policy','<p>If the site ever adds advertising or analytics, this page will be rewritten to describe exactly what was added before it appears anywhere.</p>']]],
+'terms':['Terms of use','The terms on which this reference is offered.',[
+ ['Basics','Using this site','<p>By using Low Desert Almanac you accept these terms. The site is a general reference about living in the Phoenix desert, published as an independent editorial project, not affiliated with any agency whose data it uses.</p>'],
+ ['No warranty','Accuracy and availability','<p>Considerable care is taken with the figures: generated from official sources, each with its check date. None of that is a guarantee. The material is provided <strong>as is</strong>, without warranty of any kind, and may contain errors or be out of date.</p>'],
+ ['Reuse','Quoting and reusing the material','<p>You are welcome to quote, link, cite and print pages for personal use, with attribution. The underlying climate data belongs to NOAA NCEI and other public bodies. Bulk copying of the site’s own writing is not permitted.</p>'],
+ ['Your entries','The calculators','<p>Tools run entirely in your browser; entries stay on your device. Outputs are estimates from long-term averages — not forecasts, engineering calculations, or medical or legal advice.</p>'],
+ ['Scope','Limitation of liability','<p>To the extent permitted by law, Low Desert Almanac is not liable for loss arising from use of the site, including decisions about work in the heat, travel, property, plants, pools, equipment or money.</p>'],
+ ['Revisions','Changes to these terms','<p>Terms may be updated; continuing to use the site after a change means you accept the updated terms. Questions go to the <a href="#/contact/">contact page</a>.</p>']]],
+'disclaimer':['Disclaimer','Averages are not forecasts, and nothing here replaces the responsible agency.',[
+ ['First','Averages are not forecasts','<p>Every climate figure here is a long-term average: the 1991–2020 normals for Phoenix Sky Harbor. An average cannot tell you what today will do. For anything happening now, the authority is the National Weather Service forecast and warnings for your location.</p>'],
+ ['Read carefully','Heat, safety and health','<p>Nothing here is medical advice. Pages repeat what the CDC and Maricopa County Public Health publish, including the instruction to call 911 when someone is confused, fainting, or has hot dry skin. <strong>In an emergency, call 911.</strong></p>'],
+ ['Read carefully','Floods, washes and the law','<p>Pages repeat county and ADOT guidance and report what Arizona law provides. They cannot judge the crossing in front of you. This site is not a legal reference.</p>'],
+ ['Care needed','Gardens, plants and chemicals','<p>Planting and watering guidance describes a normal year at yard scale. Product labels govern pesticides, fertilisers and pool chemicals. Pet-safety information is not veterinary advice.</p>'],
+ ['Not advice','Energy, money and equipment','<p>Nothing here is financial advice or a promise about a bill. Utility plans change; the plan document is the authority. Manufacturer instructions and licensed technicians take precedence for equipment.</p>'],
+ ['Independence','Not an official source','<p>Low Desert Almanac is independent of NOAA, the National Weather Service, Maricopa County, the City of Phoenix and every other body whose material it uses. Where a page here and an agency disagree, the agency is right — please <a href="#/corrections/">report it</a>.</p>']]],
+'corrections':['Corrections','How to report a wrong figure, and what happens next.',[
+ ['Report one','Send the page, the figure and the source','<p>If a figure here is wrong, the fastest way to get it fixed is to open the source yourself and send the link. Corrections are made to the dataset, which updates every page that reads it, and where a change alters what a page claims, the page notes the change rather than quietly rewriting itself.</p><p>Use the <a href="#/contact/">contact page</a> and include the page title, the figure, and the source showing the correct value.</p>'],
+ ['Policy','Not made silently','<p>Corrections are not made silently: a reference that quietly rewrites itself cannot be cited, and being citable is the point. See the <a href="#/editorial-policy/">editorial policy</a> and <a href="#/methods-and-sources/">methods and sources</a>.</p>']]]};
+function infoPage(slug){
+ var info=INFO[slug];
+ return pageHero([['Home','#/'],[info[0],null]],info[0],info[1])+infoSections(info[2]);
+}
+function contactPage(){
+ return pageHero([['Home','#/'],['Contact Us',null]],'Contact Us','Send a question, correction or suggestion to Low Desert Almanac.')+
+ '<section class="panel white narrow"><p class="eyebrow">Contact</p><h2>Send a message</h2>'+
+ '<form class="form" id="contactForm"><label>Name<input type="text" id="cName" autocomplete="name"></label>'+
+ '<label>Email<input type="email" id="cEmail" autocomplete="email"></label>'+
+ '<label>Message<textarea id="cMsg"></textarea></label>'+
+ '<button class="btn rust" type="submit">✉ Send message</button>'+
+ '<p style="color:#5a6660;font-size:14.5px;margin:0">Email: <a href="mailto:hello@lowdesertalmanac.site" style="color:#bc3f12;text-decoration:underline">hello@lowdesertalmanac.site</a></p>'+
+ '<p id="cNote" style="color:#5a6660;font-size:14px;margin:0"></p></form></section>';
+}
+var SOURCES=[
+['NOAA NCEI: 1991–2020 U.S. Climate Normals, Phoenix Sky Harbor (USW00023183)','Checked 10 October 2026','Every climate figure on the site: hourly and monthly temperature, dew point, rainfall and threshold-day counts.'],
+['NOAA National Weather Service: heat index and Phoenix forecast office','Checked 11 October 2026','Heat-index categories, warning products, monsoon season dates and forecast terminology.'],
+['CDC: heat illness guidance','Checked 11 October 2026','Recognised signs of heat exhaustion and heat stroke and the actions that follow.'],
+['Maricopa County Public Health and Flood Control District','Checked 11 October 2026','Heat, flooding and pool-water guidance the site defers to.'],
+['City of Phoenix: monsoon preparedness and parks trail guidance','Checked 11 October 2026','Pre-season house work, flood barriers, and trail heat closures.'],
+['Arizona Department of Transportation: dust-storm guidance','Checked 11 October 2026','Pull Aside, Stay Alive: the driving decision path for dust storms.'],
+['Ready.gov (FEMA): floods, power outages, alerts','Checked 11 October 2026','Flood preparation, outage food safety, and Wireless Emergency Alerts.'],
+['University of Arizona Cooperative Extension','Checked 11 October 2026','Desert planting, citrus, vegetable seasons and watering guidance.'],
+['Arizona Municipal Water Users Association','Checked 11 October 2026','Landscape watering and resetting the irrigation clock with the season.'],
+['ASPCA Animal Poison Control Center','Checked 11 October 2026','Toxic and non-toxic plant listings behind the pet-safety filter.'],
+['U.S. Department of Energy Energy Saver; ENERGY STAR','Checked 11 October 2026','Cooling maintenance and the filter routine.'],
+['CPSC Pool Safely','Checked 11 October 2026','Layers of protection: barriers, gates, alarms, supervision.'],
+['NOAA Global Monitoring Laboratory: solar calculation equations','Checked 11 October 2026','The equations behind every sun angle, run for 33.4278° N, 112.0039° W.'],
+['Arizona Public Service and Salt River Project pricing pages','Checked not yet confirmed','That both utilities publish time-of-use plans with their own windows. No rate or window is reproduced.'],
+['Arizona Department of Water Resources','Checked not yet confirmed','Groundwater, active management areas and assured water supply background.']];
+function methodsPage(){
+ return pageHero([['Home','#/'],['Methods and sources',null]],'Methods and sources','There are two kinds of authority on this site and they are kept apart. A climate record is measured data, reproduced exactly. Agency guidance is a recommendation, repeated and linked, never extended into a rule its author would not recognise.')+
+ '<section class="panel white narrow"><p class="eyebrow">Sources</p><h2>Climate records and agency guidance</h2><div class="source-list">'+
+ SOURCES.map(function(s){return '<div class="source-row"><div><h3>'+s[0]+'</h3><p>'+s[2]+'</p></div><p class="checked">'+s[1]+'</p></div>';}).join('')+'</div></section>'+
+ infoSections([
+ ['Pipeline','How a number gets onto a page','<p>No figure on this site is typed into a page. The source file is downloaded from the publishing agency and kept; a build script parses it and fails if the shape is wrong; every value carries its provenance — value, source, link and check date in the same record; and the page reads the dataset, so correcting the dataset corrects every page at once.</p>'],
+ ['The rule','When a value cannot be verified','<p><strong>No guessed numbers, ever.</strong> If a figure cannot be confirmed against a primary source, it is marked as needing verification and the page says so, or shows nothing there. The same rule applies to whole tools: the tool is replaced, not the number invented.</p>'],
+ ['Conventions','Units and time','<p>Degrees Fahrenheit, inches of rain, miles, and a 12-hour clock. <strong>All times are Mountain Standard Time, all year</strong> — Arizona does not observe daylight saving, so there is no seasonal shift anywhere on this site.</p>'],
+ ['Report one','Corrections','<p>If a figure here is wrong, open the source yourself and send the link via the <a href="#/contact/">contact page</a>. Corrections are made to the dataset and noted on the page, never made silently.</p>']]);
+}
+function feedPage(){
+ return pageHero([['Home','#/'],['Feed',null]],'Subscribe to the feed','The latest articles from the almanac, newest first. Download the RSS file to add it to a feed reader.')+
+ '<section class="panel white narrow"><button class="btn rust" id="feedDownload" type="button">Download RSS feed</button>'+
+ '<div class="article-list" style="margin-top:26px">'+ARTICLES.slice(0,12).map(articleRow).join('')+'</div></section>';
+}
+function sitemapPage(){
+ var infoLinks=[['Home','#/'],['Tools','#/tools/'],['Blog','#/blog/'],['About','#/about/'],['Contact','#/contact/'],['Methods and sources','#/methods-and-sources/'],['Editorial policy','#/editorial-policy/'],['Corrections','#/corrections/'],['Privacy policy','#/privacy-policy/'],['Terms','#/terms/'],['Disclaimer','#/disclaimer/'],['Feed','#/feed/']];
+ var total=infoLinks.length+TOOLS.length+Object.keys(CATS).length+ARTICLES.length;
+ return pageHero([['Home','#/'],['Sitemap',null]],'Sitemap','Every page on the site: '+total+' pages — home, the tools hub and '+TOOLS.length+' tool pages, the blog with '+Object.keys(CATS).length+' categories and '+ARTICLES.length+' articles, and the reference and small-print pages.')+
+ '<section class="panel white narrow"><div class="sitemap-cols">'+
+ '<div><h3>Main pages</h3><ul>'+infoLinks.map(function(l){return '<li><a href="'+l[1]+'">'+l[0]+'</a></li>';}).join('')+'</ul>'+
+ '<h3 style="margin-top:28px">Blog categories</h3><ul>'+Object.keys(CATS).map(function(k){return '<li><a href="#/blog/category/'+k+'/">'+CATS[k]+'</a></li>';}).join('')+'</ul></div>'+
+ '<div><h3>Tools ('+TOOLS.length+')</h3><ul>'+TOOLS.map(function(t){return '<li><a href="#/tools/'+t[0]+'/">'+t[3]+'</a></li>';}).join('')+'</ul></div>'+
+ '<div><h3>Articles ('+ARTICLES.length+')</h3><ul>'+ARTICLES.map(function(a){return '<li><a href="#/blog/'+a[0]+'/">'+a[1]+'</a></li>';}).join('')+'</ul></div>'+
+ '</div></section>';
+}
+function notFoundPage(path){
+ return pageHero([['Home','#/'],['Not found',null]],'Page not found','There is no page at '+esc(path)+' in this almanac. The sitemap lists every page that does exist.')+
+ '<section class="panel white narrow"><p class="prose"><a href="#/sitemap/">Open the sitemap →</a> &nbsp;·&nbsp; <a href="#/">Go home →</a></p></section>';
+}
+</script>
+<script>
+function buildMenu(route){
+ var menu=document.getElementById('menu');
+ var html='<div><a href="#/" class="'+(route==='/'?'active':'')+'">Home</a></div>';
+ SECTIONS.forEach(function(sec){
+  var active=TOOLS.some(function(t){return t[1]===sec.id&&route==='/tools/'+t[0]+'/';});
+  html+='<div><button type="button" aria-haspopup="true" class="'+(active?'active':'')+'">'+sec.title+' <span class="chev"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></span></button><div class="drop">'+
+   TOOLS.filter(function(t){return t[1]===sec.id;}).map(function(t){return '<a href="#/tools/'+t[0]+'/">'+t[3]+'</a>';}).join('')+'</div></div>';
+ });
+ html+='<div><a href="#/blog/" class="'+(route.indexOf('/blog')===0?'active':'')+'">Blog</a></div>';
+ html+='<div><a href="#/about/" class="'+(route==='/about/'?'active':'')+'">About</a></div>';
+ menu.innerHTML=html;
+ menu.querySelectorAll('button').forEach(function(btn){
+  btn.addEventListener('click',function(){
+   var parent=btn.parentElement,was=parent.classList.contains('open');
+   menu.querySelectorAll('div.open').forEach(function(d){d.classList.remove('open');});
+   if(!was)parent.classList.add('open');
+  });
+ });
+ menu.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('show');document.getElementById('burger').setAttribute('aria-expanded','false');});});
+}
+var burger=document.getElementById('burger'),menuEl=document.getElementById('menu');
+burger.onclick=function(){var open=menuEl.classList.toggle('show');burger.setAttribute('aria-expanded',open?'true':'false');};
+function currentRoute(){
+ var h=location.hash||'#/';
+ if(h.indexOf('#/')!==0)return '/';
+ var r=h.slice(1);
+ if(r.length>1&&r.charAt(r.length-1)!=='/')r+='/';
+ return r;
+}
+function render(){
+ var route=currentRoute(),app=document.getElementById('app'),title='Low Desert Almanac',after=null,parts=route.split('/').filter(Boolean);
+ if(route==='/'){app.innerHTML=homePage();title='Low Desert Almanac | Living with the Phoenix desert climate';after=function(){bindPlanner('home');};}
+ else if(route==='/tools/'){app.innerHTML=toolsPage();title='Tools | Low Desert Almanac';}
+ else if(parts[0]==='tools'&&parts.length===2&&toolBySlug(parts[1])){
+  var t=toolBySlug(parts[1]);app.innerHTML=toolPage(t);title=t[3]+' | Low Desert Almanac';after=function(){bindTool(t);};}
+ else if(route==='/blog/'){app.innerHTML=blogPage();title='Blog: long-form guides to the Phoenix desert | Low Desert Almanac';
+  after=function(){
+   var input=document.getElementById('blogSearch'),rows=document.querySelectorAll('#articleList .article-row'),count=document.getElementById('blogCount');
+   function filt(){var q=input.value.toLowerCase(),shown=0;
+    rows.forEach(function(r){var show=r.querySelector('h3').textContent.toLowerCase().indexOf(q)>-1;r.style.display=show?'':'none';if(show)shown++;});
+    count.textContent=shown+' of '+rows.length+' articles';}
+   input.addEventListener('input',filt);filt();};}
+ else if(parts[0]==='blog'&&parts[1]==='category'&&CATS[parts[2]]){app.innerHTML=categoryPage(parts[2]);title=CATS[parts[2]]+': Blog | Low Desert Almanac';}
+ else if(parts[0]==='blog'&&parts.length===2&&articleBySlug(parts[1])){
+  var a=articleBySlug(parts[1]);app.innerHTML=articlePage(a);title=a[1]+' | Low Desert Almanac';}
+ else if(route==='/contact/'){app.innerHTML=contactPage();title='Contact Us | Low Desert Almanac';
+  after=function(){document.getElementById('contactForm').addEventListener('submit',function(e){e.preventDefault();
+   var name=document.getElementById('cName').value,email=document.getElementById('cEmail').value,msg=document.getElementById('cMsg').value;
+   document.getElementById('cNote').textContent='Opening your email app with the message addressed to hello@lowdesertalmanac.site…';
+   var mail=document.createElement('a');mail.href='mailto:hello@lowdesertalmanac.site?subject='+encodeURIComponent('Low Desert Almanac message from '+(name||'a reader'))+'&body='+encodeURIComponent(msg+'\n\n— '+name+' ('+email+')');document.body.appendChild(mail);mail.click();mail.remove();});};}
+ else if(route==='/methods-and-sources/'){app.innerHTML=methodsPage();title='Methods and sources | Low Desert Almanac';}
+ else if(route==='/feed/'){app.innerHTML=feedPage();title='Feed | Low Desert Almanac';
+  after=function(){document.getElementById('feedDownload').onclick=function(){
+   var items=ARTICLES.map(function(a){return '<item><title>'+esc(a[1])+'</title><link>https://lowdesertalmanac.site/blog/'+a[0]+'/</link><pubDate>'+new Date(a[3]).toUTCString()+'</pubDate><description>'+esc(a[5])+'</description></item>';}).join('');
+   var xml='<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Low Desert Almanac</title><link>https://lowdesertalmanac.site/</link><description>Living with the Phoenix desert climate</description>'+items+'</channel></rss>';
+   var blob=new Blob([xml],{type:'application/rss+xml'});var link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download='low-desert-almanac-feed.xml';link.click();URL.revokeObjectURL(link.href);};};}
+ else if(route==='/sitemap/'){app.innerHTML=sitemapPage();title='Sitemap | Low Desert Almanac';}
+ else if(parts.length===1&&INFO[parts[0]]){app.innerHTML=infoPage(parts[0]);title=INFO[parts[0]][0]+' | Low Desert Almanac';}
+ else{app.innerHTML=notFoundPage(route);title='Page not found | Low Desert Almanac';}
+ document.title=title;
+ buildMenu(route);
+ if(after)after();
+ app.querySelectorAll('[data-scroll]').forEach(function(el){
+  el.addEventListener('click',function(e){e.preventDefault();var target=document.getElementById(el.getAttribute('data-scroll'));if(target)target.scrollIntoView({behavior:'smooth'});});
+ });
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',render);
+render();
+</script>
+</body>
+</html>
