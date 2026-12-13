@@ -1,0 +1,71 @@
+name: Prerender extract (temporary)
+on:
+  push:
+    branches: [main]
+    paths: [avyrixx-prerender.zip]
+  workflow_dispatch:
+permissions:
+  contents: write
+  pages: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract prerender zip at repo root
+        run: |
+          python3 - <<'PY'
+          import shutil, zipfile, pathlib
+          root = pathlib.Path('.').resolve()
+          tmp = pathlib.Path('/tmp/prerender')
+          shutil.rmtree(tmp, ignore_errors=True)
+          tmp.mkdir(parents=True)
+          with zipfile.ZipFile('avyrixx-prerender.zip') as z:
+              for m in z.infolist():
+                  p = pathlib.PurePosixPath(m.filename)
+                  if m.is_dir() or p.is_absolute() or '..' in p.parts:
+                      continue
+                  if p.parts and p.parts[0] == '__MACOSX':
+                      continue
+                  dest = tmp.joinpath(*p.parts)
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  with z.open(m) as src, open(dest, 'wb') as out:
+                      shutil.copyfileobj(src, out)
+          src = tmp
+          if not (src / 'index.html').exists():
+              subs = [d for d in tmp.iterdir() if d.is_dir() and (d / 'index.html').exists()]
+              assert len(subs) == 1, 'index.html not at zip root: %s' % list(tmp.iterdir())
+              src = subs[0]
+          required = ['index.html', '404.html', 'sitemap.xml', 'robots.txt', 'ads.txt', 'assets/og-cover.png', 'tools/heat-safe-hours-planner/index.html', 'blog/preparing-your-phoenix-yard-for-july-monsoon-haboobs/index.html', 'privacy-policy/index.html']
+          missing = [r for r in required if not (src / r).exists()]
+          assert not missing, 'missing required files: %s' % missing
+          indexes = list(src.rglob('index.html'))
+          print('index.html count in zip:', len(indexes))
+          assert len(indexes) == 84, 'expected 84 index.html files, got %d' % len(indexes)
+          copied = 0
+          for p in sorted(src.rglob('*')):
+              if p.is_dir():
+                  continue
+              rel = p.relative_to(src)
+              if rel.as_posix() in ('manifest.txt', 'avyrixx-prerender.zip') or rel.parts[0] == '.github':
+                  print('skipping', rel)
+                  continue
+              dest = root / rel
+              dest.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copyfile(p, dest)
+              copied += 1
+          print('copied files:', copied)
+          PY
+          rm -f avyrixx-prerender.zip manifest.txt .github/workflows/prerender-extract.yml
+          echo "index.html files in repo:"
+          find . -path ./.git -prune -o -name index.html -print | wc -l
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git status --short
+          git commit -m "Prerender all 84 pages as static HTML to fix indexing 404"
+          git push origin HEAD:main
+      - name: Request Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" || true
