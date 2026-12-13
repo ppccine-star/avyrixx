@@ -1,41 +1,42 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://avyrixx.com/</loc><lastmod>2026-12-11</lastmod><priority>1.0</priority></url>
-  <url><loc>https://avyrixx.com/tools/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/blog/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/about/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/contact/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/methods-and-sources/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/editorial-policy/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/corrections/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/privacy-policy/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/terms/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/disclaimer/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/blog/category/heat-health/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
-  <url><loc>https://avyrixx.com/blog/category/monsoon/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
-  <url><loc>https://avyrixx.com/blog/category/yard-garden/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
-  <url><loc>https://avyrixx.com/blog/category/home-pool-energy/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
-  <url><loc>https://avyrixx.com/blog/category/living-here/</loc><lastmod>2026-12-11</lastmod><priority>0.7</priority></url>
-  <url><loc>https://avyrixx.com/tools/heat-safe-hours-planner/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/tools/parked-car-heat-timeline/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/tools/pavement-and-paw-check/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/tools/heat-illness-triage/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/tools/outdoor-event-heat-check/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/tools/trail-season-rules/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/tools/monsoon-season-clock/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/tools/monsoon-prep-checklist/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/tools/dust-storm-decision-flow/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/tools/wash-crossing-decision-flow/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/tools/rain-log/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/tools/desert-plant-picker/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/tools/planting-calendar/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/tools/citrus-care-calendar/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/tools/frost-freeze-explorer/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/tools/hydrozone-yard-planner/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/tools/sun-path-shade-finder/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/tools/home-cooling-scheduler/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/tools/pool-planner/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/tools/peak-hours-planner/</loc><lastmod>2026-12-11</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/</loc><lastmod>2026-12-13</lastmod><priority>1.0</priority></url>
+  <url><loc>https://avyrixx.com/tools/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/blog/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/about/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/contact/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/methods-and-sources/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/editorial-policy/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/corrections/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/privacy-policy/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/terms/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/disclaimer/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/blog/category/heat-health/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+  <url><loc>https://avyrixx.com/blog/category/monsoon/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+  <url><loc>https://avyrixx.com/blog/category/yard-garden/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+  <url><loc>https://avyrixx.com/blog/category/home-pool-energy/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+  <url><loc>https://avyrixx.com/blog/category/living-here/</loc><lastmod>2026-12-13</lastmod><priority>0.7</priority></url>
+  <url><loc>https://avyrixx.com/tools/heat-safe-hours-planner/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/tools/parked-car-heat-timeline/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/tools/pavement-and-paw-check/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/tools/heat-illness-triage/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/tools/outdoor-event-heat-check/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/tools/trail-season-rules/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/tools/monsoon-season-clock/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/tools/monsoon-prep-checklist/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/tools/dust-storm-decision-flow/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/tools/wash-crossing-decision-flow/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/tools/rain-log/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/tools/desert-plant-picker/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/tools/planting-calendar/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/tools/citrus-care-calendar/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/tools/frost-freeze-explorer/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/tools/hydrozone-yard-planner/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/tools/sun-path-shade-finder/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/tools/home-cooling-scheduler/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/tools/pool-planner/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/tools/peak-hours-planner/</loc><lastmod>2026-12-13</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/blog/preparing-your-phoenix-yard-for-july-monsoon-haboobs/</loc><lastmod>2026-12-09</lastmod><priority>0.8</priority></url>
   <url><loc>https://avyrixx.com/blog/a-cooling-system-maintenance-calendar/</loc><lastmod>2026-11-03</lastmod><priority>0.8</priority></url>
   <url><loc>https://avyrixx.com/blog/choosing-plants-for-a-phoenix-yard/</loc><lastmod>2026-11-02</lastmod><priority>0.8</priority></url>
   <url><loc>https://avyrixx.com/blog/citrus-in-the-low-desert/</loc><lastmod>2026-11-01</lastmod><priority>0.8</priority></url>
@@ -53,7 +54,6 @@
   <url><loc>https://avyrixx.com/blog/how-often-to-water-desert-plants/</loc><lastmod>2026-10-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://avyrixx.com/blog/how-to-read-a-flash-flood-warning/</loc><lastmod>2026-10-11</lastmod><priority>0.8</priority></url>
   <url><loc>https://avyrixx.com/blog/humidity-and-what-the-heat-index-means/</loc><lastmod>2026-10-10</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avyrixx.com/blog/hydrozoning-a-desert-yard/</loc><lastmod>2026-10-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://avyrixx.com/blog/keeping-a-house-cool-at-115-degrees/</loc><lastmod>2026-10-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://avyrixx.com/blog/keeping-a-rain-log-worth-keeping/</loc><lastmod>2026-10-06</lastmod><priority>0.8</priority></url>
   <url><loc>https://avyrixx.com/blog/lightning-safety-in-arizona/</loc><lastmod>2026-10-04</lastmod><priority>0.8</priority></url>
@@ -73,6 +73,7 @@
   <url><loc>https://avyrixx.com/blog/the-hundred-degree-day-count/</loc><lastmod>2026-09-13</lastmod><priority>0.8</priority></url>
   <url><loc>https://avyrixx.com/blog/the-low-desert-year/</loc><lastmod>2026-09-12</lastmod><priority>0.8</priority></url>
   <url><loc>https://avyrixx.com/blog/the-two-growing-seasons-of-the-low-desert/</loc><lastmod>2026-09-10</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avyrixx.com/blog/hydrozoning-a-desert-yard/</loc><lastmod>2026-10-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://avyrixx.com/blog/understanding-a-summer-electric-bill/</loc><lastmod>2026-09-08</lastmod><priority>0.8</priority></url>
   <url><loc>https://avyrixx.com/blog/what-a-haboob-is-and-what-to-do/</loc><lastmod>2026-09-07</lastmod><priority>0.8</priority></url>
   <url><loc>https://avyrixx.com/blog/what-arizona-water-law-means-for-a-yard/</loc><lastmod>2026-09-05</lastmod><priority>0.8</priority></url>
